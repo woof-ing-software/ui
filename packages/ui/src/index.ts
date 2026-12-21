@@ -141,3 +141,5 @@ export { Breadcrumb, Breadcrumbs } from './components/Breadcrumbs.js';
 export type { BreadcrumbProps, BreadcrumbsProps } from './components/Breadcrumbs.js';
 export { Footer } from './components/Footer.js';
 export type { FooterLinkItem, FooterProps } from './components/Footer.js';
+export { Pagination } from './components/Pagination.js';
+export type { PaginationProps } from './components/Pagination.js';
