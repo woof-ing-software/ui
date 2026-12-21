@@ -1,12 +1,12 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Link as RACLink } from 'react-aria-components';
 
-import { cva } from '../styles/cva.js';
+import { cva, cx } from '../styles/cva.js';
 import type { VariantProps } from '../styles/cva.js';
 import { focusRing } from '../styles/focus-ring.js';
+import type { StyleWithVars } from '../styles/style-props.js';
 
 const cardStyles = cva({
-	composes: [focusRing],
 	base: 'text-text block overflow-hidden rounded-2xl border font-sans',
 	variants: {
 		variant: {
@@ -27,19 +27,21 @@ const cardStyles = cva({
 			lg: 'p-7',
 		},
 		isLink: {
-			true: 'cursor-pointer no-underline transition-[border-color,box-shadow,translate] hover:-translate-y-px motion-reduce:translate-y-0',
+			true: 'cursor-pointer no-underline transition-[border-color,box-shadow,translate]',
 		},
 	},
 	compoundVariants: [
 		{
 			isLink: true,
 			variant: ['surface', 'dashed'],
-			className: 'hover:[border-color:color-mix(in_srgb,var(--accent)_32%,var(--line))]',
+			className:
+				'hover:-translate-y-px hover:[border-color:color-mix(in_srgb,var(--accent)_32%,var(--line))] motion-reduce:translate-y-0',
 		},
 		{
 			isLink: true,
 			variant: 'tinted',
-			className: 'hover:[border-color:color-mix(in_srgb,var(--accent)_50%,var(--line))]',
+			className:
+				'hover:-translate-y-px hover:[border-color:color-mix(in_srgb,var(--accent)_50%,var(--line))] motion-reduce:translate-y-0',
 		},
 		{
 			isLink: true,
@@ -53,10 +55,11 @@ const cardStyles = cva({
 	},
 });
 
-export type CardProps = Omit<VariantProps<typeof cardStyles>, 'isFocusVisible' | 'isLink'> & {
+export type CardProps = Omit<VariantProps<typeof cardStyles>, 'isLink'> & {
+	/** Names the card. A static card needs a landmark `as` (`article`, `aside`, `section`) for a name to be valid. */
 	readonly 'aria-label'?: string;
 	readonly 'aria-labelledby'?: string;
-	/** Element of a static card. A card with `href` is always a link. */
+	/** Element of a static card. Ignored with `href`: a link card is always an `a`. */
 	readonly as?: 'article' | 'aside' | 'div' | 'header' | 'li' | 'section';
 	readonly children: ReactNode;
 	readonly className?: string;
@@ -64,32 +67,25 @@ export type CardProps = Omit<VariantProps<typeof cardStyles>, 'isFocusVisible' |
 	readonly href?: string;
 	readonly id?: string;
 	readonly rel?: string;
-	/** Accepts custom properties, e.g. a scoped `--accent`. */
-	readonly style?: CSSProperties;
+	readonly style?: StyleWithVars;
 	readonly target?: string;
 };
 
 /**
  * Bordered surface for a block of related content. Layout inside is up to the caller:
  * use `padding="none"` when media should run edge to edge.
+ *
+ * A link card reads out all of its content as the link name. Point `aria-labelledby` at
+ * its title to shorten that.
  */
-export function Card({
-	as: Element = 'div',
-	children,
-	className,
-	href,
-	padding,
-	rel,
-	target,
-	variant,
-	...props
-}: CardProps) {
-	if (href !== undefined) {
+export function Card({ as: Element = 'div', children, className, padding, rel, target, variant, ...props }: CardProps) {
+	if (props.href !== undefined) {
 		return (
 			<RACLink
 				{...props}
-				className={(renderProps) => cardStyles({ ...renderProps, isLink: true, padding, variant, className })}
-				href={href}
+				className={(renderProps) =>
+					cardStyles({ isLink: true, padding, variant, className: cx(focusRing(renderProps), className) })
+				}
 				rel={rel}
 				target={target}
 			>
