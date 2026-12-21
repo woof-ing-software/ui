@@ -57,7 +57,7 @@ export const ScopedAccent: Story = {
 		<div className="flex flex-col gap-4">
 			{(['community', 'art-corner', 'support'] as const).map((accent) => (
 				<article aria-label={accent} data-accent={accent} key={accent}>
-					<Footer {...args} linksLabel={`Footer, ${accent}`}>
+					<Footer {...args} navLabel={`Footer, ${accent}`}>
 						<span className="flex items-center gap-2">
 							<span aria-hidden className="bg-accent size-2 rounded-full" />
 							Trail notes, {accent}
