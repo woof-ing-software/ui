@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import { TagChip } from './TagChip.js';
+import { TagChip, TagChipGroup } from './TagChip.js';
 
 const meta = {
 	title: 'Components/TagChip',
@@ -61,20 +61,39 @@ const FILTERS = ['All', 'Coast', 'Lakes', 'Highlands'] as const;
 function FilterDemo() {
 	const [active, setActive] = useState<(typeof FILTERS)[number]>('All');
 	return (
-		<div aria-label="Filter by region" className="flex flex-wrap gap-2" role="group">
+		<TagChipGroup
+			aria-label="Filter by region"
+			disallowEmptySelection
+			onSelectionChange={(keys) => {
+				const [next] = keys;
+				if (next !== undefined) {
+					setActive(next as (typeof FILTERS)[number]);
+				}
+			}}
+			selectedKeys={[active]}
+		>
 			{FILTERS.map((filter) => (
-				<TagChip isSelected={filter === active} key={filter} onPress={() => setActive(filter)} size="lg">
+				<TagChip id={filter} key={filter} size="lg">
 					{filter}
 				</TagChip>
 			))}
-		</div>
+		</TagChipGroup>
 	);
 }
 
-/** `onPress` with `isSelected` makes toggle buttons. The caller owns which one is selected. */
+/** Chips with an `id` inside `TagChipGroup` form a radio group: one tab stop, arrow keys move between chips. */
 export const Filters: Story = {
 	render: () => <FilterDemo />,
 };
+
+function ToggleDemo() {
+	const [on, setOn] = useState(false);
+	return (
+		<TagChip isSelected={on} onPress={() => setOn((current) => !current)} size="lg">
+			Dog friendly
+		</TagChip>
+	);
+}
 
 function RemovableDemo() {
 	const [tags, setTags] = useState(['hiking', 'lakes', 'maps']);
@@ -96,6 +115,11 @@ function RemovableDemo() {
 	);
 }
 
+/** A lone toggle: `onPress` with `isSelected`, no group. */
+export const Toggle: Story = {
+	render: () => <ToggleDemo />,
+};
+
 export const Removable: Story = {
 	render: () => <RemovableDemo />,
 };
@@ -114,7 +138,7 @@ export const ScopedAccent: Story = {
 	render: (args) => (
 		<div className="flex flex-wrap gap-2">
 			{(['community', 'art-corner', 'blog', 'support', 'moderation'] as const).map((accent) => (
-				<TagChip key={accent} {...args} href="#" isSelected size="lg" style={{ '--accent': `var(--accent-${accent})` }}>
+				<TagChip key={accent} {...args} isSelected size="lg" style={{ '--accent': `var(--accent-${accent})` }}>
 					{accent}
 				</TagChip>
 			))}

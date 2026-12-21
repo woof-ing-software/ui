@@ -135,5 +135,5 @@ export type { ProseProps } from './components/Prose.js';
 export { Card } from './components/Card.js';
 export type { CardProps } from './components/Card.js';
 export type { StyleWithVars } from './styles/style-props.js';
-export { TagChip } from './components/TagChip.js';
-export type { TagChipProps } from './components/TagChip.js';
+export { TagChip, TagChipGroup } from './components/TagChip.js';
+export type { TagChipGroupProps, TagChipProps } from './components/TagChip.js';
