@@ -145,3 +145,5 @@ export { LoadMore, Pagination } from './components/Pagination.js';
 export type { LoadMoreProps, PaginationProps } from './components/Pagination.js';
 export { TableOfContents } from './components/TableOfContents.js';
 export type { TableOfContentsItem, TableOfContentsProps } from './components/TableOfContents.js';
+export { SearchCombobox, SearchComboboxItem } from './components/SearchCombobox.js';
+export type { SearchComboboxItemProps, SearchComboboxProps } from './components/SearchCombobox.js';
