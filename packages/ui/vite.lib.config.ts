@@ -16,7 +16,15 @@ export default defineConfig({
 			fileName: 'index',
 		},
 		rolldownOptions: {
-			external: ['react', 'react-dom', 'react/jsx-runtime', 'react-aria-components', 'cva', 'tailwind-merge'],
+			external: [
+				'react',
+				'react-dom',
+				'react/jsx-runtime',
+				'react-aria-components',
+				'cva',
+				'tailwind-merge',
+				'lucide-react',
+			],
 		},
 	},
 });

@@ -1,5 +1,78 @@
 export { Avatar } from './components/Avatar.js';
 export type { AvatarProps } from './components/Avatar.js';
+export { Badge } from './components/Badge.js';
+export type { BadgeProps } from './components/Badge.js';
+export { Checkbox } from './components/Checkbox.js';
+export type { CheckboxProps } from './components/Checkbox.js';
+export { CodeInput } from './components/CodeInput.js';
+export type { CodeInputProps } from './components/CodeInput.js';
+export { DialogIcon, Modal, ModalHeading } from './components/Modal.js';
+export type { ModalProps } from './components/Modal.js';
+export { InputBox } from './components/InputBox.js';
+export type { InputBoxProps } from './components/InputBox.js';
+export { NoticeBox } from './components/NoticeBox.js';
+export type { NoticeBoxProps } from './components/NoticeBox.js';
+export { OrDivider } from './components/OrDivider.js';
+export { ProviderButton } from './components/ProviderButton.js';
+export type { ProviderButtonProps } from './components/ProviderButton.js';
+export { StepIndicator } from './components/StepIndicator.js';
+export type { StepIndicatorProps } from './components/StepIndicator.js';
+export { Wordmark } from './components/Wordmark.js';
+export type { WordmarkProps } from './components/Wordmark.js';
+
+// auth flow screens
+export { AuthCard, AuthCardFooter } from './components/auth/AuthCard.js';
+export type { AuthCardProps } from './components/auth/AuthCard.js';
+export { CalendarPanel } from './components/auth/CalendarPanel.js';
+export type { CalendarDate, CalendarPanelProps, WeekStart } from './components/auth/CalendarPanel.js';
+export { ChallengeCard } from './components/auth/ChallengeCard.js';
+export type { ChallengeCardProps, ChallengeMethods } from './components/auth/ChallengeCard.js';
+export {
+	AgreementsStep,
+	BirthdayStep,
+	EmailCodeStep,
+	EmailConflictStep,
+	EmailConsentStep,
+	UsernameStep,
+} from './components/auth/OnboardingSteps.js';
+export type { AgreementDoc } from './components/auth/OnboardingSteps.js';
+export { PasskeyNameCard, PasskeyNudgeCard, PasskeySavedCard } from './components/auth/PasskeyNudge.js';
+export { SignInCard } from './components/auth/SignInCard.js';
+export type { SignInCardProps, SignInProvider } from './components/auth/SignInCard.js';
+
+// account app-in-an-app
+export { AccountPanel } from './components/account/AccountPanel.js';
+export type { AccountPanelProps } from './components/account/AccountPanel.js';
+export type { AccountAction, AccountPanelHandlers, PanelFlow, SuspensionTarget } from './components/account/context.js';
+export {
+	AddDomainDialog,
+	AddProfileLinkDialog,
+	ChangeUsernameDialog,
+	ConfirmDialog,
+	RecoveryCodesDialog,
+	RenameMeaningDialog,
+	StepUpDialog,
+	SuccessDialog,
+	SuspensionReasonDialog,
+	TotpRequiredDialog,
+	UnsavedBar,
+	VerifyDomainDialog,
+} from './components/account/modals.js';
+export type * from './components/account/types.js';
+
+// brand marks + a few glyphs hosts need for data props
+export {
+	AppleIcon,
+	BlueskyIcon,
+	DiscordIcon,
+	GoogleIcon,
+	KofiIcon,
+	MastodonIcon,
+	PatreonIcon,
+	PayPalIcon,
+	XIcon,
+} from './components/icons/brands.js';
+export { AppWindowIcon, MailIcon, MonitorIcon, PasskeyIcon, SmartphoneIcon } from './components/icons/glyphs.js';
 export { Button, IconButton } from './components/Button.js';
 export type { ButtonProps, IconButtonProps } from './components/Button.js';
 export { Description, FieldError, Input, Label } from './components/Field.js';

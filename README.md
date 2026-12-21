@@ -4,8 +4,9 @@ Shared design system for every woof.ing app: design tokens (light / dark / black
 
 ## Packages
 
-- [`@woofing/ui`](packages/ui) — tokens, theme, components, Storybook
+- [`@woofing/ui`](packages/ui) — tokens, theme, components, Storybook — including the auth-flow screens (sign-in, onboarding, 2FA, passkey nudge) and the account app-in-an-app panel
 - [`gallery`](apps/gallery) — single-file component gallery (design-tool export)
+- [`flows`](apps/flows) — mock-driven playground for the auth flow and account panel (`pnpm flows`)
 
 ## Usage
 

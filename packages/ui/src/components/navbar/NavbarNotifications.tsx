@@ -25,7 +25,10 @@ export function NavbarNotifications(props: NavbarNotificationsProps) {
 				<BellIcon isFilled={unreadCount > 0} />
 				{/* dot only — the count lives in the aria-label and the popover (a number is illegible at this size) */}
 				{unreadCount > 0 ? (
-					<span aria-hidden className="bg-accent border-bg absolute top-[3px] right-[3px] size-3 rounded-full border-2" />
+					<span
+						aria-hidden
+						className="bg-accent border-bg absolute top-[3px] right-[3px] size-3 rounded-full border-2"
+					/>
 				) : null}
 			</IconButton>
 			<Popover className="w-[330px]" placement="bottom end">
