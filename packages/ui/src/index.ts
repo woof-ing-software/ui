@@ -132,3 +132,5 @@ export { focusRing } from './styles/focus-ring.js';
 export { DialogTrigger, MenuTrigger } from 'react-aria-components';
 export { Prose } from './components/Prose.js';
 export type { ProseProps } from './components/Prose.js';
+export { Card } from './components/Card.js';
+export type { CardProps } from './components/Card.js';
