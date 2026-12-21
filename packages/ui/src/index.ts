@@ -147,3 +147,5 @@ export { TableOfContents } from './components/TableOfContents.js';
 export type { TableOfContentsItem, TableOfContentsProps } from './components/TableOfContents.js';
 export { SearchCombobox, SearchComboboxItem } from './components/SearchCombobox.js';
 export type { SearchComboboxItemProps, SearchComboboxProps } from './components/SearchCombobox.js';
+export { DiffView } from './components/DiffView.js';
+export type { DiffViewProps } from './components/DiffView.js';
