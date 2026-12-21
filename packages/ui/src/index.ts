@@ -137,3 +137,5 @@ export type { CardProps } from './components/Card.js';
 export type { StyleWithVars } from './styles/style-props.js';
 export { TagChip, TagChipGroup } from './components/TagChip.js';
 export type { TagChipGroupProps, TagChipProps } from './components/TagChip.js';
+export { Breadcrumb, Breadcrumbs } from './components/Breadcrumbs.js';
+export type { BreadcrumbProps, BreadcrumbsProps } from './components/Breadcrumbs.js';
