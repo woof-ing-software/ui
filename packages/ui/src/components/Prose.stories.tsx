@@ -139,7 +139,7 @@ export const CodeAndTables: Story = {
 export const ScopedAccent: Story = {
 	render: (args) => (
 		<div className="flex flex-col gap-8">
-			{(['community', 'art-corner', 'support'] as const).map((accent) => (
+			{(['community', 'art-corner', 'blog', 'support', 'moderation'] as const).map((accent) => (
 				<Prose key={accent} {...args} data-accent={accent}>
 					<p>
 						Scoped to <code>{accent}</code>: a <a href="#top">link in running text</a> and a{' '}
@@ -154,7 +154,7 @@ export const ScopedAccent: Story = {
 	),
 };
 
-/** Prose rules have no specificity, so classes on embedded content win. */
+/** Prose rules have no specificity, so classes on embedded content win (except the outer margin of the first and last child). */
 export const EmbeddedContent: Story = {
 	render: (args) => (
 		<Prose {...args}>
