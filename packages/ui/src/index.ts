@@ -139,3 +139,5 @@ export { TagChip, TagChipGroup } from './components/TagChip.js';
 export type { TagChipGroupProps, TagChipProps } from './components/TagChip.js';
 export { Breadcrumb, Breadcrumbs } from './components/Breadcrumbs.js';
 export type { BreadcrumbProps, BreadcrumbsProps } from './components/Breadcrumbs.js';
+export { Footer } from './components/Footer.js';
+export type { FooterLinkItem, FooterProps } from './components/Footer.js';
