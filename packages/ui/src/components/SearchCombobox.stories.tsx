@@ -129,7 +129,7 @@ export const Loading: Story = {
 	},
 };
 
-/** The highlight, the focus ring and the "see all" row follow the nearest scoped accent. */
+/** A scoped accent around the box carries into the dropdown, though that is portalled to the body. */
 export const ScopedAccent: Story = {
 	render: (args) => (
 		<div data-accent="support">
