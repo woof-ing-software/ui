@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { useState } from 'react';
 
-import { Pagination } from './Pagination.js';
+import { LoadMore, Pagination } from './Pagination.js';
 
 const meta = {
 	title: 'Components/Pagination',
@@ -11,7 +11,6 @@ const meta = {
 
 export default meta;
 
-// the props are a union, so stories render fixed examples instead of taking args
 type Story = StoryObj;
 
 function NumberedDemo(props: { readonly label?: string; readonly pageCount: number; readonly start: number }) {
@@ -72,7 +71,7 @@ function LoadMoreDemo() {
 	const [shown, setShown] = useState(BATCH);
 	const [isLoading, setIsLoading] = useState(false);
 	return (
-		<Pagination
+		<LoadMore
 			hasMore={shown < TOTAL}
 			isLoading={isLoading}
 			onLoadMore={() => {
@@ -83,22 +82,21 @@ function LoadMoreDemo() {
 				}, 800);
 			}}
 			summary={`Showing ${shown} of ${TOTAL} walks`}
-			variant="load-more"
 		/>
 	);
 }
 
-/** One button per batch. It goes away after the last batch; the summary stays. */
-export const LoadMore: Story = {
+/** `LoadMore`: one button per batch. It goes away after the last batch; the summary stays and takes focus. */
+export const LoadMoreButton: Story = {
 	render: () => <LoadMoreDemo />,
 };
 
 export const LoadMoreStates: Story = {
 	render: () => (
 		<div className="flex items-start gap-8">
-			<Pagination onLoadMore={() => {}} variant="load-more" />
-			<Pagination isLoading onLoadMore={() => {}} variant="load-more" />
-			<Pagination hasMore={false} onLoadMore={() => {}} summary="Showing 23 of 23 walks" variant="load-more" />
+			<LoadMore onLoadMore={() => {}} />
+			<LoadMore isLoading onLoadMore={() => {}} />
+			<LoadMore hasMore={false} onLoadMore={() => {}} summary="Showing 23 of 23 walks" />
 		</div>
 	),
 };

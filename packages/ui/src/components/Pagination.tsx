@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowRight, LoaderCircle } from 'lucide-react';
+import { useEffect, useRef } from 'react';
 import type { ReactNode } from 'react';
-import { Button as RACButton, Link as RACLink } from 'react-aria-components';
+import { Button as RACButton, Link as RACLink, ProgressBar as RACProgressBar } from 'react-aria-components';
 
 import { cva, cx } from '../styles/cva.js';
 import { focusRing } from '../styles/focus-ring.js';
@@ -23,9 +24,10 @@ type ControlProps = {
 	readonly 'aria-current'?: 'page';
 	readonly 'aria-label'?: string;
 	readonly children: ReactNode;
-	/** Set, even to `undefined`, to render a link rather than a button. */
+	readonly 'data-step'?: 'next' | 'previous';
 	readonly href?: string | undefined;
 	readonly isDisabled?: boolean;
+	/** Links when the caller supplies URLs, buttons otherwise. */
 	readonly isLink: boolean;
 	readonly kind: 'current' | 'page' | 'step';
 	onPress?(): void;
@@ -39,6 +41,7 @@ function Control(props: ControlProps) {
 				aria-current={props['aria-current']}
 				aria-label={props['aria-label']}
 				className={(renderProps) => cx(focusRing(renderProps), controlStyles({ kind }))}
+				data-step={props['data-step']}
 				href={href}
 				isDisabled={isDisabled}
 				onPress={() => props.onPress?.()}
@@ -53,6 +56,7 @@ function Control(props: ControlProps) {
 			aria-current={props['aria-current']}
 			aria-label={props['aria-label']}
 			className={(renderProps) => cx(focusRing(renderProps), controlStyles({ kind }))}
+			data-step={props['data-step']}
 			isDisabled={isDisabled}
 			onPress={() => props.onPress?.()}
 		>
@@ -61,46 +65,29 @@ function Control(props: ControlProps) {
 	);
 }
 
-/** Page numbers to show, with `null` where a run of pages is skipped. */
+/**
+ * Page numbers to show, with `null` where a run of pages is skipped. The slot count is
+ * the same on every page, so previous and next do not move under the pointer.
+ */
 function pageSlots(page: number, pageCount: number, siblingCount: number): (number | null)[] {
-	const from = Math.max(2, page - siblingCount);
-	const to = Math.min(pageCount - 1, page + siblingCount);
-	const slots: (number | null)[] = [1];
+	if (pageCount <= siblingCount * 2 + 5) {
+		return Array.from({ length: pageCount }, (_, index) => index + 1);
+	}
+
+	const from = Math.max(Math.min(page - siblingCount, pageCount - siblingCount * 2 - 2), 3);
+	const to = Math.min(Math.max(page + siblingCount, siblingCount * 2 + 3), pageCount - 2);
+	const middle = Array.from({ length: to - from + 1 }, (_, index) => from + index);
 
 	// a gap of one page shows that page; an ellipsis would take the same room
-	if (from === 3) {
-		slots.push(2);
-	} else if (from > 3) {
-		slots.push(null);
-	}
-
-	for (let current = from; current <= to; current++) {
-		slots.push(current);
-	}
-
-	if (to === pageCount - 2) {
-		slots.push(pageCount - 1);
-	} else if (to < pageCount - 2) {
-		slots.push(null);
-	}
-
-	if (pageCount > 1) {
-		slots.push(pageCount);
-	}
-
-	return slots;
+	return [1, from > 3 ? null : 2, ...middle, to < pageCount - 2 ? null : pageCount - 1, pageCount];
 }
 
-type PagedProps = {
+export type PaginationProps = {
 	/** Name of the navigation landmark. */
 	readonly 'aria-label'?: string;
 	readonly className?: string;
-	/** Returns the URL of a page. With it the controls are links, so paging works without JavaScript. */
-	getHref?(page: number): string;
 	readonly nextLabel?: ReactNode;
-	/** Called with the target page. Without `getHref` the controls are buttons. */
-	onPageChange?(page: number): void;
-	/** Current page, starting at 1. */
+	/** Current page, starting at 1. Out-of-range values are clamped. */
 	readonly page: number;
 	readonly pageCount: number;
 	/** Accessible name of a page number. */
@@ -110,74 +97,68 @@ type PagedProps = {
 	readonly siblingCount?: number;
 	/** `simple` drops the page numbers and keeps previous and next. */
 	readonly variant?: 'numbered' | 'simple';
-};
+} & (
+	| {
+			/** Returns the URL of a page. With it the controls are links, so paging works without JavaScript. */
+			getHref(page: number): string;
+			onPageChange?(page: number): void;
+	  }
+	| {
+			readonly getHref?: undefined;
+			/** Called with the target page. Without `getHref` the controls are buttons. */
+			onPageChange(page: number): void;
+	  }
+);
 
-type LoadMoreProps = {
-	/** Button label. */
-	readonly children?: ReactNode;
-	readonly className?: string;
-	/** `false` hides the button once everything is shown. The summary stays. */
-	readonly hasMore?: boolean;
-	readonly isLoading?: boolean;
-	onLoadMore(): void;
-	/** Progress line above the button, e.g. "Showing 9 of 23". Announced politely when it changes. */
-	readonly summary?: ReactNode;
-	readonly variant: 'load-more';
-};
+/**
+ * Moves through pages of a list: previous, page numbers, next (`variant="simple"` for
+ * previous and next alone). Renders nothing when there is one page or fewer.
+ * For lists that grow in place, see `LoadMore`.
+ */
+export function Pagination(props: PaginationProps) {
+	const { className, nextLabel = 'Next', previousLabel = 'Previous', variant = 'numbered' } = props;
+	const pageCount = Math.max(0, Math.floor(props.pageCount));
+	const page = Math.min(Math.max(1, Math.floor(props.page)), Math.max(1, pageCount));
+	const siblingCount = Math.max(0, Math.floor(props.siblingCount ?? 1));
+	const isLink = props.getHref !== undefined;
 
-export type PaginationProps = LoadMoreProps | PagedProps;
+	const navRef = useRef<HTMLElement>(null);
+	const pressedStep = useRef<'next' | 'previous' | null>(null);
 
-function LoadMore(props: LoadMoreProps) {
-	const { children = 'Load more', className, hasMore = true, isLoading = false, summary } = props;
-	return (
-		<div className={cx('flex flex-col items-center gap-3 font-sans', className)}>
-			{summary ? (
-				<p aria-live="polite" className="text-muted text-xs">
-					{summary}
-				</p>
-			) : null}
-			{hasMore ? (
-				<RACButton
-					className={(renderProps) =>
-						cx(focusRing(renderProps), controlStyles({ kind: 'step' }), 'pending:cursor-progress h-10 px-5.5')
-					}
-					isPending={isLoading}
-					onPress={() => props.onLoadMore()}
-				>
-					{isLoading ? <LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" /> : null}
-					{children}
-				</RACButton>
-			) : null}
-		</div>
-	);
-}
+	// A step button that reaches the first or last page becomes disabled while focused, which
+	// would drop focus to the document. Hand it to the current page, or to the other step.
+	useEffect(() => {
+		const pressed = pressedStep.current;
+		pressedStep.current = null;
+		const atEnd = (pressed === 'previous' && page <= 1) || (pressed === 'next' && page >= pageCount);
+		if (!atEnd) {
+			return;
+		}
 
-function Paged(props: PagedProps) {
-	const {
-		className,
-		nextLabel = 'Next',
-		page,
-		pageCount,
-		previousLabel = 'Previous',
-		siblingCount = 1,
-		variant = 'numbered',
-	} = props;
+		const other = pressed === 'next' ? 'previous' : 'next';
+		navRef.current
+			?.querySelector<HTMLElement>(variant === 'numbered' ? '[aria-current="page"]' : `[data-step="${other}"]`)
+			?.focus();
+	}, [page, pageCount, variant]);
+
 	if (pageCount <= 1) {
 		return null;
 	}
 
-	const isLink = props.getHref !== undefined;
-	const control = (target: number) => ({
+	const control = (target: number, step?: 'next' | 'previous') => ({
 		href: target >= 1 && target <= pageCount ? props.getHref?.(target) : undefined,
 		isLink,
-		onPress: () => props.onPageChange?.(target),
+		onPress: () => {
+			pressedStep.current = step ?? null;
+			props.onPageChange?.(target);
+		},
 	});
 
 	return (
-		<nav aria-label={props['aria-label'] ?? 'Pagination'} className={className}>
+		<nav aria-label={props['aria-label'] ?? 'Pagination'} className={className} ref={navRef}>
 			<ul className="flex flex-wrap items-center justify-center gap-1.5">
 				<li className={variant === 'simple' ? 'mr-1' : 'mr-1.5'}>
-					<Control {...control(page - 1)} isDisabled={page <= 1} kind="step">
+					<Control {...control(page - 1, 'previous')} data-step="previous" isDisabled={page <= 1} kind="step">
 						<ArrowLeft aria-hidden className="size-3.5" />
 						{previousLabel}
 					</Control>
@@ -185,7 +166,7 @@ function Paged(props: PagedProps) {
 				{variant === 'numbered'
 					? pageSlots(page, pageCount, siblingCount).map((slot, index) =>
 							slot === null ? (
-								<li aria-hidden className="text-muted w-6 text-center text-[13px]" key={`gap-${index}`}>
+								<li aria-hidden className="text-muted w-9 text-center text-[13px]" key={`gap-${index}`}>
 									…
 								</li>
 							) : (
@@ -203,7 +184,7 @@ function Paged(props: PagedProps) {
 						)
 					: null}
 				<li className={variant === 'simple' ? 'ml-1' : 'ml-1.5'}>
-					<Control {...control(page + 1)} isDisabled={page >= pageCount} kind="step">
+					<Control {...control(page + 1, 'next')} data-step="next" isDisabled={page >= pageCount} kind="step">
 						{nextLabel}
 						<ArrowRight aria-hidden className="size-3.5" />
 					</Control>
@@ -213,13 +194,74 @@ function Paged(props: PagedProps) {
 	);
 }
 
-/**
- * Moves through a long list. Paged by default: previous, page numbers, next
- * (`variant="simple"` for previous and next alone). `variant="load-more"` is a single
- * button that asks for the next batch.
- *
- * Renders nothing when there is one page or fewer.
- */
-export function Pagination(props: PaginationProps) {
-	return props.variant === 'load-more' ? <LoadMore {...props} /> : <Paged {...props} />;
+export type LoadMoreProps = {
+	/** Button label. */
+	readonly children?: ReactNode;
+	readonly className?: string;
+	/** `false` hides the button once everything is shown. The summary stays. */
+	readonly hasMore?: boolean;
+	readonly isLoading?: boolean;
+	/** What assistive technology hears while `isLoading` is set. */
+	readonly loadingLabel?: string;
+	onLoadMore(): void;
+	/**
+	 * Progress line above the button, e.g. "Showing 9 of 23". Announced politely when it
+	 * changes, and given focus when the last batch removes the button. Without a summary,
+	 * move focus yourself at that point.
+	 */
+	readonly summary?: ReactNode;
+};
+
+/** One button that asks for the next batch of a list that grows in place. */
+export function LoadMore(props: LoadMoreProps) {
+	const {
+		children = 'Load more',
+		className,
+		hasMore = true,
+		isLoading = false,
+		loadingLabel = 'Loading',
+		summary,
+	} = props;
+	const summaryRef = useRef<HTMLParagraphElement>(null);
+	const wasPressed = useRef(false);
+
+	// the button unmounts with focus on it when the last batch arrives
+	useEffect(() => {
+		if (!hasMore && wasPressed.current) {
+			summaryRef.current?.focus();
+		}
+	}, [hasMore]);
+
+	return (
+		<div className={cx('flex flex-col items-center gap-3 font-sans', className)}>
+			{/* always mounted: a live region added together with its first text is not announced */}
+			<p
+				aria-live="polite"
+				className="text-muted focus-visible:outline-accent rounded-xs text-xs outline-0 outline-offset-4 empty:hidden focus-visible:outline-2"
+				ref={summaryRef}
+				tabIndex={-1}
+			>
+				{summary}
+			</p>
+			{hasMore ? (
+				<RACButton
+					className={(renderProps) =>
+						cx(focusRing(renderProps), controlStyles({ kind: 'step' }), 'pending:cursor-progress h-10 px-5.5')
+					}
+					isPending={isLoading}
+					onPress={() => {
+						wasPressed.current = true;
+						props.onLoadMore();
+					}}
+				>
+					{isLoading ? (
+						<RACProgressBar aria-label={loadingLabel} className="flex" isIndeterminate>
+							<LoaderCircle aria-hidden className="size-3.5 animate-spin motion-reduce:animate-none" />
+						</RACProgressBar>
+					) : null}
+					{children}
+				</RACButton>
+			) : null}
+		</div>
+	);
 }
