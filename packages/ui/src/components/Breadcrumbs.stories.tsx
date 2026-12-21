@@ -26,12 +26,12 @@ export const CurrentPage: Story = {
 	),
 };
 
-/** Every crumb has an `href`: the trail stops at the parent and the page itself is not listed. The parent uses `tone="accent"`. */
+/** Every crumb has an `href`: the trail stops at the parent and the page itself is not listed. The parent uses `variant="accent"`. */
 export const ParentTrail: Story = {
 	render: (args) => (
 		<Breadcrumbs {...args}>
 			<Breadcrumb href="#">Guides</Breadcrumb>
-			<Breadcrumb href="#" tone="accent">
+			<Breadcrumb href="#" variant="accent">
 				Day walks
 			</Breadcrumb>
 		</Breadcrumbs>
@@ -52,7 +52,7 @@ export const Wrapping: Story = {
 	),
 };
 
-/** A crumb with `tone="accent"` follows the nearest scoped accent. */
+/** A crumb with `variant="accent"` follows the nearest scoped accent. */
 export const ScopedAccent: Story = {
 	render: (args) => (
 		<div className="flex flex-col gap-3">
@@ -60,7 +60,7 @@ export const ScopedAccent: Story = {
 				<div data-accent={accent} key={accent}>
 					<Breadcrumbs {...args} aria-label={`Breadcrumbs, ${accent}`}>
 						<Breadcrumb href="#">Guides</Breadcrumb>
-						<Breadcrumb href="#" tone="accent">
+						<Breadcrumb href="#" variant="accent">
 							{accent}
 						</Breadcrumb>
 					</Breadcrumbs>
