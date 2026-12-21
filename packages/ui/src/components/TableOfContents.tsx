@@ -6,7 +6,8 @@ import { cva, cx } from '../styles/cva.js';
 
 // a step darker than accent-ink, which is under 4.5:1 at these sizes on the light theme
 const ACCENT_TEXT = '[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]';
-const FOCUS = 'focus-visible:outline-accent rounded-xs outline-0 focus-visible:outline-2';
+// same ring as styles/focus-ring.ts, written with CSS variants because these are native anchors
+const FOCUS = 'outline-accent outline-0 outline-offset-2 focus-visible:outline-2 forced-colors:outline-[Highlight]';
 
 const railLinkStyles = cva({
 	base: [FOCUS, 'block border-l-2 py-1.5 pl-3 text-[12.5px] leading-[1.35] no-underline transition-colors'],
@@ -29,7 +30,10 @@ export type TableOfContentsProps = {
 	readonly activeId?: string | null;
 	readonly className?: string;
 	readonly items: readonly TableOfContentsItem[];
-	/** Rail only: px from the top of the viewport at which a heading counts as reached. See `useScrollSpy`. */
+	/**
+	 * Rail only: px from the top of the viewport at which a heading counts as reached. Keep it at or
+	 * above the headings' scroll margin, so a jump to an anchor marks it. Default 96.
+	 */
 	readonly scrollOffset?: number;
 	/** Visible heading, which also names the navigation landmark. */
 	readonly title?: ReactNode;
@@ -96,7 +100,7 @@ export function TableOfContents({
 				{items.map((item) => (
 					<li key={item.id}>
 						<a
-							className={cx(FOCUS, ACCENT_TEXT, 'hover:text-text no-underline transition-colors')}
+							className={cx(FOCUS, ACCENT_TEXT, 'hover:text-text rounded-xs no-underline transition-colors')}
 							href={`#${item.id}`}
 						>
 							{item.label}

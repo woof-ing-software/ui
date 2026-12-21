@@ -12,8 +12,10 @@ export type ScrollSpyOptions = {
 
 /**
  * Tracks which of the elements with the given ids the reader has scrolled to: the last
- * one whose top has passed `offset`, the first before any has, the last at the end of
- * the page. Follows document scroll. Returns `null` on the server and before mount.
+ * one whose top has passed `offset`, or the first before any has. At the end of the page
+ * it is the element named by the URL hash if that is on screen, otherwise the last.
+ * Ids without an element are skipped. Follows document scroll. Returns `null` on the
+ * server and before mount.
  */
 export function useScrollSpy(ids: readonly string[], { isDisabled = false, offset = 96 }: ScrollSpyOptions = {}) {
 	const [activeId, setActiveId] = useState<string | null>(null);
@@ -29,21 +31,26 @@ export function useScrollSpy(ids: readonly string[], { isDisabled = false, offse
 		let frame = 0;
 		const update = () => {
 			frame = 0;
+			// heading ids are not always valid selectors (a leading digit, a dot)
+			// eslint-disable-next-line unicorn/prefer-query-selector
+			const targets = idList.map((id) => ({ id, top: document.getElementById(id)?.getBoundingClientRect().top }));
+			const present = targets.filter((target) => target.top !== undefined);
 			const page = document.documentElement;
-			let current = idList[0] ?? null;
-			if (
-				globalThis.innerHeight + globalThis.scrollY >= page.scrollHeight - 2 &&
-				page.scrollHeight > globalThis.innerHeight
-			) {
-				// a short last section never reaches the offset line
-				current = idList.at(-1) ?? null;
+			const atEnd =
+				page.scrollHeight > globalThis.innerHeight &&
+				globalThis.innerHeight + globalThis.scrollY >= page.scrollHeight - 2;
+
+			let current = present[0]?.id ?? null;
+			if (atEnd) {
+				// Short closing sections never reach the offset line. Mark the one the reader just
+				// jumped to if it is on screen, otherwise the last.
+				const hashId = decodeURIComponent(globalThis.location.hash.slice(1));
+				const jumped = present.find((target) => target.id === hashId && target.top! < globalThis.innerHeight);
+				current = jumped?.id ?? present.at(-1)?.id ?? null;
 			} else {
-				for (const id of idList) {
-					// heading ids are not always valid selectors (a leading digit, a dot)
-					// eslint-disable-next-line unicorn/prefer-query-selector
-					const element = document.getElementById(id);
-					if (element && element.getBoundingClientRect().top <= offset) {
-						current = id;
+				for (const target of present) {
+					if (target.top! <= offset) {
+						current = target.id;
 					}
 				}
 			}
@@ -60,10 +67,16 @@ export function useScrollSpy(ids: readonly string[], { isDisabled = false, offse
 		update();
 		globalThis.addEventListener('scroll', schedule, { passive: true });
 		globalThis.addEventListener('resize', schedule);
+		globalThis.addEventListener('hashchange', schedule);
+		// content that changes height after mount (images loading) moves headings without a scroll event
+		const observer = new ResizeObserver(schedule);
+		observer.observe(document.body);
 		return () => {
 			cancelAnimationFrame(frame);
+			observer.disconnect();
 			globalThis.removeEventListener('scroll', schedule);
 			globalThis.removeEventListener('resize', schedule);
+			globalThis.removeEventListener('hashchange', schedule);
 		};
 	}, [idKey, isDisabled, offset]);
 

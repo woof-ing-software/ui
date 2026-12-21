@@ -145,5 +145,3 @@ export { LoadMore, Pagination } from './components/Pagination.js';
 export type { LoadMoreProps, PaginationProps } from './components/Pagination.js';
 export { TableOfContents } from './components/TableOfContents.js';
 export type { TableOfContentsItem, TableOfContentsProps } from './components/TableOfContents.js';
-export { useScrollSpy } from './hooks/useScrollSpy.js';
-export type { ScrollSpyOptions } from './hooks/useScrollSpy.js';
