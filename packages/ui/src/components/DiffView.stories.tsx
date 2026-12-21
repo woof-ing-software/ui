@@ -86,6 +86,14 @@ export const Stacked: Story = {
 	],
 };
 
+export const StackedScrolling: Story = {
+	args: {
+		className: 'max-h-72',
+		layout: 'stacked',
+	},
+	decorators: Stacked.decorators,
+};
+
 /** A `max-h-*` class makes the view scroll under pinned headings. Labels take rich content. */
 export const Scrolling: Story = {
 	args: {

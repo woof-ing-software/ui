@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import { cx } from '../styles/cva.js';
@@ -12,7 +12,7 @@ type Line = {
 type Hunk = { readonly added: readonly string[]; readonly removed: readonly string[] } | { readonly same: string };
 
 /** Above this many cells the comparison table is skipped and the changed span is shown as one replacement. */
-const MAX_CELLS = 4_000_000;
+const MAX_CELLS = 1_000_000;
 
 function splitLines(text: string) {
 	const normalized = text.replaceAll(/\r\n?/g, '\n').replace(/\n$/, '');
@@ -104,6 +104,10 @@ function toHunks(lines: readonly Line[]): Hunk[] {
 	return hunks;
 }
 
+function countLines(count: number) {
+	return `${count} ${count === 1 ? 'line' : 'lines'}`;
+}
+
 const CELL = 'relative h-6 py-0.5 pr-3 pl-7 align-top whitespace-pre-wrap [overflow-wrap:anywhere]';
 const HEADER =
 	'bg-surface border-line text-muted sticky top-0 z-10 border-b px-3 py-2.5 text-left font-sans text-xs font-semibold';
@@ -125,7 +129,7 @@ function Cell({ kind, text }: { readonly kind: Line['kind'] | 'none'; readonly t
 			<span aria-hidden className="absolute left-2.5 select-none">
 				{isRemoved ? '−' : '+'}
 			</span>
-			<span className="sr-only">{isRemoved ? 'Removed: ' : 'Added: '}</span>
+			<span className="sr-only select-none">{isRemoved ? 'Removed: ' : 'Added: '}</span>
 			<Mark className={isRemoved ? 'decoration-danger/60 line-through' : 'no-underline'}>{text}</Mark>
 		</td>
 	);
@@ -152,6 +156,9 @@ export type DiffViewProps = {
 /**
  * Line-by-line comparison of two texts. Takes the texts and does the diff itself.
  * Lines wrap, so it suits prose and Markdown source as well as code.
+ *
+ * `split` repeats every unchanged line in both columns, so `stacked` is the shorter
+ * listen for screen-reader users.
  */
 export function DiffView(props: DiffViewProps) {
 	const { after, afterLabel = 'After', before, beforeLabel = 'Before', className, layout = 'split' } = props;
@@ -161,24 +168,41 @@ export function DiffView(props: DiffViewProps) {
 		added: lines.filter((line) => line.kind === 'added').length,
 		removed: lines.filter((line) => line.kind === 'removed').length,
 	};
-	const summary = props.summary?.(counts) ?? `${counts.removed} lines removed, ${counts.added} lines added.`;
+	const summary =
+		props.summary?.(counts) ?? `${countLines(counts.removed)} removed, ${countLines(counts.added)} added.`;
 	const label = props['aria-label'] ?? 'Text comparison';
+
+	// a region that scrolls has to be reachable by keyboard; one that does not should not be a tab stop
+	const regionRef = useRef<HTMLElement>(null);
+	const [isScrollable, setIsScrollable] = useState(false);
+	useEffect(() => {
+		const region = regionRef.current;
+		if (!region) {
+			return;
+		}
+
+		const measure = () =>
+			setIsScrollable(region.scrollHeight > region.clientHeight || region.scrollWidth > region.clientWidth);
+		measure();
+		const observer = new ResizeObserver(measure);
+		observer.observe(region);
+		return () => observer.disconnect();
+	}, [hunks, layout]);
 
 	return (
 		<section
 			aria-label={label}
 			className={cx(
-				'bg-surface border-line text-text focus-visible:outline-accent overflow-auto rounded-xl border outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+				// the ring sits inside the border, so a clipping parent such as a dialog cannot cut it off
+				'bg-surface border-line text-text focus-visible:outline-accent overflow-auto rounded-xl border outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2',
 				className,
 			)}
-			// a scrolling region has to be reachable by keyboard
+			ref={regionRef}
 			// eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex
-			tabIndex={0}
+			tabIndex={isScrollable ? 0 : undefined}
 		>
 			<table className="w-full table-fixed border-separate border-spacing-0 font-mono text-[12.5px] leading-[1.55] [tab-size:2]">
-				<caption className="sr-only">
-					{label}. {summary}
-				</caption>
+				<caption className="sr-only">{summary}</caption>
 				{layout === 'split' ? (
 					<>
 						<thead>
@@ -216,21 +240,24 @@ export function DiffView(props: DiffViewProps) {
 					<>
 						<thead>
 							<tr>
-								<th className={cx(HEADER, 'flex flex-col gap-1.5')} scope="col">
-									<span className="flex gap-2">
-										<span aria-hidden className="font-mono">
-											−
+								<th className={HEADER} scope="col">
+									{/* the cell itself must stay a table cell, or it stops sticking */}
+									<div className="flex flex-col gap-1.5">
+										<span className="flex gap-2">
+											<span aria-hidden className="font-mono">
+												−
+											</span>
+											<span className="sr-only select-none">Removed lines: </span>
+											<span className="min-w-0 flex-1">{beforeLabel}</span>
 										</span>
-										<span className="sr-only">Removed lines: </span>
-										<span className="min-w-0 flex-1">{beforeLabel}</span>
-									</span>
-									<span className="flex gap-2">
-										<span aria-hidden className="font-mono">
-											+
+										<span className="flex gap-2">
+											<span aria-hidden className="font-mono">
+												+
+											</span>
+											<span className="sr-only select-none">Added lines: </span>
+											<span className="min-w-0 flex-1">{afterLabel}</span>
 										</span>
-										<span className="sr-only">Added lines: </span>
-										<span className="min-w-0 flex-1">{afterLabel}</span>
-									</span>
+									</div>
 								</th>
 							</tr>
 						</thead>
