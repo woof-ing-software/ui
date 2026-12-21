@@ -130,3 +130,5 @@ export { focusRing } from './styles/focus-ring.js';
 
 // re-exported so consumers compose triggers/overlays without importing RAC separately
 export { DialogTrigger, MenuTrigger } from 'react-aria-components';
+export { Prose } from './components/Prose.js';
+export type { ProseProps } from './components/Prose.js';
