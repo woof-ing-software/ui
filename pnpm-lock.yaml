@@ -30,7 +30,7 @@ importers:
   apps/flows:
     dependencies:
       '@woofing/ui':
-        specifier: workspace:*
+        specifier: workspace:@woof-ing-software/ui@*
         version: link:../../packages/ui
       react:
         specifier: ^19.2.8
@@ -67,7 +67,7 @@ importers:
   apps/gallery:
     dependencies:
       '@woofing/ui':
-        specifier: workspace:*
+        specifier: workspace:@woof-ing-software/ui@*
         version: link:../../packages/ui
       lucide-react:
         specifier: ^1.28.0

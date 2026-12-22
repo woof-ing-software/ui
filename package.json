@@ -7,7 +7,9 @@
 		"lint": "oxlint --type-aware",
 		"fmt": "oxfmt",
 		"fmt:check": "oxfmt --check",
-		"storybook": "pnpm --filter @woofing/ui storybook",
+		"typecheck": "turbo run typecheck",
+		"storybook": "pnpm --filter @woof-ing-software/ui storybook",
+		"storybook:build": "pnpm --filter @woof-ing-software/ui storybook:build",
 		"gallery": "pnpm --filter gallery dev",
 		"flows": "pnpm --filter flows dev"
 	},

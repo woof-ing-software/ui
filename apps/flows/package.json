@@ -10,7 +10,7 @@
 		"typecheck": "tsc -p tsconfig.json"
 	},
 	"dependencies": {
-		"@woofing/ui": "workspace:*",
+		"@woofing/ui": "workspace:@woof-ing-software/ui@*",
 		"react": "^19.2.8",
 		"react-aria-components": "~1.23.0",
 		"react-dom": "^19.2.8"
