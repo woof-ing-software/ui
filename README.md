@@ -18,19 +18,33 @@ The package is published to GitHub Packages as `@woof-ing-software/ui`, because 
 }
 ```
 
-`react`, `react-dom` and `react-aria-components` are peer dependencies. Install them in the app, with `react-aria-components` in the range the package declares.
+`react`, `react-dom`, `react-aria-components` and `tailwindcss` (v4) are peer dependencies. Install them in the app, with `react-aria-components` in the range the package declares.
 
-Point the scope at GitHub Packages in the app's `.npmrc`:
+Point the scope at GitHub Packages in the app's `.npmrc`, which is committed:
 
 ```ini
 @woof-ing-software:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
-GitHub Packages asks for a token on every install, also for a public package:
+GitHub Packages asks for a token on every install, also for a public package. Keep the token out of the app's `.npmrc`: pnpm does not expand environment variables in auth lines of a project-level file.
 
-- **Locally:** a personal access token (classic) with the `read:packages` scope, exported as `NODE_AUTH_TOKEN`.
-- **In GitHub Actions:** the repository needs read access to the package (package settings, "Manage Actions access"). The job then sets `NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}` with `permissions: packages: read`.
+- **Locally:** create a personal access token (classic) with the `read:packages` scope and add it to your user-level `~/.npmrc`:
+
+  ```ini
+  //npm.pkg.github.com/:_authToken=<your token>
+  ```
+
+- **In GitHub Actions:** the repository needs read access to the package (package settings, "Manage Actions access"), and the job needs `permissions: packages: read`. Let `actions/setup-node` write the auth file, and pass the job's token to the install step:
+
+  ```yaml
+  - uses: actions/setup-node@<sha>
+    with:
+      registry-url: https://npm.pkg.github.com
+      scope: '@woof-ing-software'
+  - run: pnpm install --frozen-lockfile
+    env:
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  ```
 
 ## Usage
 
@@ -55,14 +69,16 @@ const HistoryDialog = lazy(() => import('./HistoryDialog.js'));
 
 ## Versions and publishing
 
-The version lives in `packages/ui/package.json`. A pull request that changes what a consumer can see, the public API or the look, bumps it and adds a line to [`CHANGELOG.md`](CHANGELOG.md) in the same change:
+The version lives in `packages/ui/package.json`. A pull request that changes what a consumer can see, the public API or the look, bumps it and adds a line to [`CHANGELOG.md`](CHANGELOG.md) under the new version's heading, in the same change:
 
 - **Patch** (`0.1.0` → `0.1.1`): fixes and additions that need nothing from a consumer.
 - **Minor** (`0.1.x` → `0.2.0`): anything a consumer has to react to, such as a renamed or removed prop, a changed default, or a visual change across apps. While the version is `0.x`, a caret range such as `^0.1.0` does not pick up the next minor, so consumers opt in to these.
 
 Changes that no consumer can notice (stories, tests, CI, docs) do not bump the version.
 
-Publishing is a separate, manual step. The `Publish` workflow runs the CI checks, then publishes whatever version is in `package.json`, and fails if that version is already published. Start it from the Actions tab on `main`, or push the tag `v<version>`. It uses the workflow's own `GITHUB_TOKEN`, so there is no secret to set up.
+Publishing is a separate, manual step. The `Publish` workflow runs the CI checks, then publishes whatever version is in `package.json`, and fails if that version is already published. Start it from the Actions tab on `main`, or push the tag `v<version>`. It uses the workflow's own `GITHUB_TOKEN`, so there is no secret to set up. A tagged commit has to be on `main`.
+
+The package is private when GitHub first creates it, even though this repository is public. After the first publish, an organisation owner sets its visibility in the package settings and gives each consuming repository read access under "Manage Actions access". Making a package public cannot be undone.
 
 ## Development
 

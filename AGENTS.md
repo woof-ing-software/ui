@@ -25,5 +25,5 @@ pnpm storybook:build
 - **Tokens:** colours come from `tokens.css` and `theme.css`. No hard-coded hex values in components. `accent-ink` is computed at the use site.
 - **Lint conventions:** method signatures in prop types, no destructuring of function props (call `props.onX(...)`), numeric separators (`1_000`).
 - **Storybook throws "Illegal invocation":** delete `packages/ui/node_modules/.cache`.
-- **Versions:** a change a consumer can notice (public API, look) bumps `version` in `packages/ui/package.json` and adds a `CHANGELOG.md` line in the same PR. Publishing is the owner's step: do not run the `Publish` workflow or push a `v*` tag.
+- **Versions:** a change a consumer can notice (public API, look) bumps `version` in `packages/ui/package.json` and adds a `CHANGELOG.md` line under that version in the same PR. Publishing is the owner's step: do not run the `Publish` workflow or push a `v*` tag.
 - **Branches:** `ticket/<number>-<slug>` or `feat/<component>` off `main`, one PR per unit of work. Conventional commits.

@@ -1,7 +1,7 @@
 name: Publish
 
 # Publishes packages/ui to GitHub Packages as @woof-ing-software/ui, at the version in its
-# package.json. Run it by hand from main, or push a tag `v<that version>`.
+# package.json. Run it by hand from main, or push a tag `v<that version>` on a commit that is on main.
 on:
   workflow_dispatch:
   push:
@@ -31,12 +31,19 @@ jobs:
       packages: write
     env:
       REGISTRY: https://npm.pkg.github.com
-      # the job's own token: no personal token and no repository secret
-      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # full history, to check below that a tagged commit is on main
+          fetch-depth: 0
+
+      - name: The commit must be on main
+        run: |
+          if ! git merge-base --is-ancestor "$GITHUB_SHA" origin/main; then
+            echo "::error::$GITHUB_SHA is not on main. Publish only what has been merged."
+            exit 1
+          fi
 
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
@@ -73,12 +80,18 @@ jobs:
         env:
           NAME: ${{ steps.version.outputs.name }}
           VERSION: ${{ steps.version.outputs.version }}
+          # the job's own token: no personal token and no repository secret
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # exits non-zero when the package or the version does not exist yet, which is the good case
-          published=$(npm view "$NAME@$VERSION" version --registry "$REGISTRY" 2>/dev/null || true)
-          if [ "$published" = "$VERSION" ]; then
-            echo "::error::$NAME@$VERSION is already published. Bump the version in packages/ui/package.json."
-            exit 1
+          if published=$(npm view "$NAME@$VERSION" version --registry "$REGISTRY" 2>&1); then
+            if [ "$published" = "$VERSION" ]; then
+              echo "::error::$NAME@$VERSION is already published. Bump the version in packages/ui/package.json."
+              exit 1
+            fi
+          elif ! grep -q E404 <<<"$published"; then
+            # Not "no such package or version". Carry on: the registry itself rejects a duplicate
+            # version, so this cannot republish, and stopping here could block a first publish.
+            echo "::warning::Could not check for an existing version: $published"
           fi
 
       - run: pnpm --filter @woof-ing-software/ui build
@@ -89,4 +102,6 @@ jobs:
       # --no-git-checks: a tag checkout is a detached HEAD, and the copied files make the tree dirty
       - name: Publish
         working-directory: packages/ui
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: pnpm publish --no-git-checks
