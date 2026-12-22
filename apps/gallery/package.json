@@ -6,10 +6,11 @@
 	"scripts": {
 		"dev": "vite",
 		"build": "vite build",
+		"typecheck": "tsc -p tsconfig.json --noEmit",
 		"build:cards": "node scripts/build-cards.mjs"
 	},
 	"dependencies": {
-		"@woofing/ui": "workspace:*",
+		"@woofing/ui": "workspace:@woof-ing-software/ui@*",
 		"lucide-react": "^1.28.0",
 		"react": "^19.2.8",
 		"react-aria-components": "~1.23.0",

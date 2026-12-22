@@ -1,6 +1,6 @@
 # ui: agent guide
 
-`@woofing/ui`: tokens, themes, and react-aria-components for every woof.ing app. `packages/ui` is the library; `apps/gallery` builds preview cards; `apps/flows` is a mock-driven playground for the auth and account screens.
+`@woofing/ui`: tokens, themes, and react-aria-components for every woof.ing app. The package is named `@woof-ing-software/ui` in `packages/ui/package.json` and on GitHub Packages; code imports it as `@woofing/ui` through an alias, so use the long name only in `pnpm --filter`. `packages/ui` is the library; `apps/gallery` builds preview cards; `apps/flows` is a mock-driven playground for the auth and account screens.
 
 Specs and tickets live in the `meta` repo (`woof-ing-software/meta`, local checkout `/Users/vlad/Development/woof.ing/meta`): `tickets/ui/`, `docs/platform/ui-framework/`, and design exports in `design/claude-design/`. Do not edit `meta`; report to the coordinator.
 
@@ -12,11 +12,11 @@ This repo is public. Nothing about pricing, payments, or unannounced features go
 pnpm build
 rtk proxy pnpm lint        # plain `pnpm lint` is rewritten wrongly by a shell hook
 pnpm fmt:check
-pnpm --filter flows typecheck
-pnpm --filter @woofing/ui storybook:build
+pnpm typecheck
+pnpm storybook:build
 ```
 
-`apps/flows` type-checks against the built `dist/`, so build before lint and typecheck.
+`apps/flows` type-checks against the built `dist/`, so build before lint and typecheck. CI (`.github/workflows/ci.yml`) runs the same five commands on pull requests and `main`.
 
 ## Rules
 
@@ -25,4 +25,5 @@ pnpm --filter @woofing/ui storybook:build
 - **Tokens:** colours come from `tokens.css` and `theme.css`. No hard-coded hex values in components. `accent-ink` is computed at the use site.
 - **Lint conventions:** method signatures in prop types, no destructuring of function props (call `props.onX(...)`), numeric separators (`1_000`).
 - **Storybook throws "Illegal invocation":** delete `packages/ui/node_modules/.cache`.
+- **Versions:** a change a consumer can notice (public API, look) bumps `version` in `packages/ui/package.json` and adds a `CHANGELOG.md` line under that version in the same PR. Publishing is the owner's step: do not run the `Publish` workflow or push a `v*` tag.
 - **Branches:** `ticket/<number>-<slug>` or `feat/<component>` off `main`, one PR per unit of work. Conventional commits.
