@@ -17,7 +17,7 @@ const selectTriggerStyles = cva({
 	base: [
 		'bg-bg text-text border-line flex w-full cursor-pointer items-center justify-between gap-2 rounded-[9px] border px-2.5 py-2 text-left font-sans text-[13px] transition-colors',
 		'hover:border-accent/40',
-		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:-outline-offset-1 outline-0',
+		'outline-accent focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 -outline-offset-1 outline-0',
 		'disabled:cursor-default disabled:opacity-45',
 	],
 });

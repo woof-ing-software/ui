@@ -23,7 +23,7 @@ const triggerStyles = cva({
 	base: [
 		'text-text flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent p-1 font-sans',
 		'hover:bg-text/8 pressed:bg-text/12 transition-colors',
-		'focus-visible:outline-accent outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+		'outline-accent outline-0 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 outline-offset-2',
 	],
 });
 

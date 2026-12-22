@@ -8,7 +8,8 @@ const trackStyles = cva({
 	base: [
 		'border-line bg-surface-2 flex h-5.5 w-9.5 shrink-0 cursor-pointer items-center rounded-full border px-0.5 transition-colors',
 		'group-selected:border-transparent group-selected:bg-accent',
-		'group-focus-visible:outline-accent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 outline-0',
+		// the arbitrary group variant is the no-JavaScript fallback: see focusRingFallback
+		'outline-accent outline-0 outline-offset-2 group-focus-visible:outline-2 group-[:has(:focus-visible):not([data-focused])]:outline-2',
 		'forced-colors:outline-[Highlight]',
 	],
 });

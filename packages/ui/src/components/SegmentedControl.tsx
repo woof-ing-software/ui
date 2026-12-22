@@ -10,7 +10,7 @@ const segmentStyles = cva({
 		'selected:bg-surface-2 selected:text-text',
 		// hover highlight wins over the selected tint
 		'selected:hover:bg-accent/15 selected:hover:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]',
-		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:-outline-offset-2 outline-0',
+		'outline-accent focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 -outline-offset-2 outline-0',
 		'disabled:cursor-default disabled:opacity-45',
 	],
 });

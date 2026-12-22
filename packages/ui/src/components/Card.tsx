@@ -38,7 +38,8 @@ const cardStyles = cva({
 		},
 		// a static card that holds a `CardLink` gets the hover and focus treatment of a link card
 		hasCardLink: {
-			true: 'has-[[data-card-link][data-focus-visible]]:outline-accent relative cursor-pointer transition-[border-color,box-shadow,translate] has-[[data-card-link][data-focus-visible]]:outline-2 has-[[data-card-link][data-focus-visible]]:outline-offset-2 forced-colors:has-[[data-card-link][data-focus-visible]]:outline-[Highlight]',
+			// the second has-[] is the no-JavaScript fallback: see focusRingFallback
+			true: 'outline-accent relative cursor-pointer outline-offset-2 transition-[border-color,box-shadow,translate] forced-colors:outline-[Highlight] has-[[data-card-link][data-focus-visible]]:outline-2 has-[[data-card-link]:focus-visible:not([data-focused])]:outline-2',
 		},
 	},
 	compoundVariants: [
@@ -159,7 +160,7 @@ export function CardLink({ children, className, title, ...props }: CardLinkProps
 				'text-inherit no-underline',
 				isStretched
 					? 'outline-0 after:absolute after:inset-0'
-					: 'focus-visible:outline-accent rounded-xs outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+					: 'outline-accent rounded-xs outline-0 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 outline-offset-2',
 				className,
 			)}
 			data-card-link={isStretched ? '' : undefined}
