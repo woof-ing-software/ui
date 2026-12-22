@@ -1,9 +1,8 @@
 import { ArrowRight, LoaderCircle, Search } from 'lucide-react';
-import { useContext, useRef, useState } from 'react';
-import type { ReactElement, ReactNode } from 'react';
+import { useRef, useState } from 'react';
+import type { ReactElement, ReactNode, Ref } from 'react';
 import {
 	Collection,
-	ComboBoxStateContext,
 	Header,
 	ComboBox as RACComboBox,
 	Input as RACInput,
@@ -35,6 +34,8 @@ export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
 	readonly emptyMessage?: ReactNode;
 	/** Heading above the results, e.g. what was matched. */
 	readonly heading?: ReactNode;
+	/** Ref to the `input` element, e.g. to focus it from a shortcut. */
+	readonly inputRef?: Ref<HTMLInputElement>;
 	readonly inputValue: string;
 	/**
 	 * Shows a spinner and dims the results still listed from the previous query, or shows
@@ -65,13 +66,22 @@ export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
 
 type SearchInputProps = Pick<
 	SearchComboboxProps<{ readonly id: Key }>,
-	'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
+	'inputRef' | 'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
 >;
 
 function SearchInput(props: SearchInputProps) {
-	const state = useContext(ComboBoxStateContext);
+	// Whether a result was highlighted when Enter went down. react-aria's own handler runs before
+	// ours and clears the highlight as it opens the result, so it has to be read on the way in.
+	const hadHighlight = useRef(false);
 	return (
-		<div className="relative">
+		<div
+			className="relative"
+			onKeyDownCapture={(event) => {
+				if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
+					hadHighlight.current = event.target.hasAttribute('aria-activedescendant');
+				}
+			}}
+		>
 			<Search
 				aria-hidden
 				className="text-muted pointer-events-none absolute top-1/2 left-3 size-[15px] -translate-y-1/2"
@@ -86,12 +96,11 @@ function SearchInput(props: SearchInputProps) {
 				onFocus={() => props.onFocus?.()}
 				onKeyDown={(event) => {
 					// Enter on a highlighted result is react-aria's to handle; Enter on none runs the search
-					const focusedKey = state?.selectionManager.focusedKey ?? null;
 					const query = event.currentTarget.value;
 					if (
 						event.key === 'Enter' &&
 						!event.nativeEvent.isComposing &&
-						focusedKey === null &&
+						!hadHighlight.current &&
 						query.trim() !== '' &&
 						props.onSubmit
 					) {
@@ -101,6 +110,7 @@ function SearchInput(props: SearchInputProps) {
 					}
 				}}
 				placeholder={props.placeholder}
+				ref={props.inputRef}
 			/>
 			{props.isLoading ? (
 				<LoaderCircle
@@ -158,6 +168,7 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 			shouldFocusWrap
 		>
 			<SearchInput
+				inputRef={props.inputRef}
 				isLoading={isLoading}
 				onFocus={() => props.onFocus?.()}
 				onSubmit={(query) => props.onSubmit?.(query)}
