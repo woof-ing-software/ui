@@ -38,6 +38,9 @@ const modalStyles = cva({
 			sm: 'sm:max-w-[330px]',
 			md: 'sm:max-w-[356px]',
 			lg: 'sm:max-w-[420px]',
+			// content that needs room across: a form with columns (xl), a side-by-side comparison (2xl)
+			xl: 'sm:max-w-[640px]',
+			'2xl': 'sm:max-w-[880px]',
 		},
 	},
 	defaultVariants: {
@@ -54,6 +57,11 @@ export type ModalProps = Omit<RACModalOverlayProps, 'children'> &
 /**
  * Centered dialog over a dimmed backdrop (step-up checks, confirmations). On phones it
  * anchors to the bottom edge as a sheet — grab handle, swipe-down or Cancel to dismiss.
+ *
+ * `size` caps the width from `sm` up: 330, 356 (default), 420, 640 and 880px. Below `sm`
+ * every size is the same full-width sheet. From `sm` up a dialog taller than the viewport
+ * scrolls with the backdrop; below it the sheet scrolls, capped at 85dvh. Give long content
+ * its own `max-h-*` if the dialog's heading should stay put.
  */
 export function Modal({ 'aria-label': ariaLabel, children, className, size, ...props }: ModalProps) {
 	const modalRef = useRef<HTMLDivElement>(null);
