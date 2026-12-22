@@ -15,7 +15,7 @@ const badgeStyles = cva({
 			'accent-solid': 'text-on-accent bg-accent-solid',
 			warning: 'bg-warning text-on-warning',
 			// moderation-coloured whatever the surrounding accent is
-			staff: 'bg-accent/22 text-accent-text [--accent:var(--accent-moderation)]',
+			staff: 'bg-accent/10 text-accent-text [--accent:var(--accent-moderation)]',
 			dashed: 'border-line text-muted border border-dashed',
 		},
 	},

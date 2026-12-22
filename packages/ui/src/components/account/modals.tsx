@@ -755,7 +755,7 @@ export function TotpRequiredDialog(props: { readonly isOpen: boolean; onClose():
 				can still add or rename passkeys, or replace the authenticator app.
 			</p>
 			<div className="border-line bg-bg mt-3 flex items-center gap-2.5 rounded-xl border px-3.25 py-2.5">
-				<ShieldIcon className="size-[15px] shrink-0 text-[#a99ce6]" />
+				<ShieldIcon className="text-accent-text size-[15px] shrink-0 [--accent:var(--accent-moderation)]" />
 				<span className="text-muted text-xs">
 					Required because: <b className="text-text font-semibold">{requiredBy}</b>
 				</span>
@@ -812,7 +812,7 @@ export function UnsavedBar(props: {
 				Reset
 			</button>
 			<button
-				className="bg-success cursor-pointer rounded-full border-0 px-5 py-2.25 text-[13px] font-bold text-[#12241e] transition-[filter] hover:brightness-105"
+				className="bg-success cursor-pointer rounded-full border-0 px-5 py-2.25 text-[13px] font-bold text-bg transition-[filter] hover:brightness-105"
 				onClick={() => props.onSave()}
 				type="button"
 			>

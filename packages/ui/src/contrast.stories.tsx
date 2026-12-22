@@ -36,6 +36,9 @@ function Samples({ on }: { readonly on: string }) {
 			<span data-m={`solid/${on}`}>
 				<Badge variant="accent-solid">Solid</Badge>
 			</span>
+			<span data-m={`staff/${on}`}>
+				<Badge variant="staff">Staff</Badge>
+			</span>
 			<span
 				className={cx(
 					focusRing({ isFocusVisible: true }),
@@ -50,8 +53,9 @@ function Samples({ on }: { readonly on: string }) {
 }
 
 /**
- * Every accent-derived colour under each app accent, on the backgrounds it meets. Use the theme
- * toolbar to check light, dark and black. This page is what the contrast figures are measured on.
+ * The accent-derived colours under each app accent, on the page, a surface, a tinted card and the
+ * navbar. Use the theme toolbar to check light, dark and black. Contrast figures are measured here.
+ * Not on this page: hover and pressed fills, surface-2, and the app switcher's cards.
  */
 function ContrastBoard() {
 	return (

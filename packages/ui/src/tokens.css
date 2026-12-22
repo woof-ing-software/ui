@@ -10,8 +10,8 @@
  * from --accent must be computed at the use site.
  *
  * Contrast: the mix knobs are set so every app accent holds WCAG AA on the backgrounds it meets,
- * 4.5:1 for accent-text and 3:1 for accent-ink graphics and the focus ring. Change one and re-measure
- * on the Theme/Contrast story.
+ * 4.5:1 for accent-text and 3:1 for the focus ring. Change one and re-measure on the Theme/Contrast
+ * story.
  */
 
 :root {
@@ -39,7 +39,7 @@
 	--success: #2fd1a8;
 	--ink-mix: 100%; /* accent share of accent-ink (icons, large text); lowered on light so it darkens toward --text */
 	--accent-text-mix: 60%; /* accent share of accent-text (body-size text): the rest is --text */
-	--focus-mix: 85%; /* accent share of the focus ring */
+	--focus-mix: 90%; /* accent share of the focus ring: 100% is under 3:1 for the moderation accent */
 	--accent-solid-base: var(
 		--text
 	); /* what an accent-solid fill mixes toward: the light end, under dark --on-accent ink */
@@ -49,6 +49,7 @@
 }
 
 [data-theme='black'] {
+	--focus-mix: 100%; /* every accent clears 3:1 on black as is */
 	--bg: #000000;
 	--surface: #0f0c13;
 	--surface-2: #1a1620;

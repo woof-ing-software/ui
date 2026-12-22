@@ -55,8 +55,9 @@ function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent:
 					{app.name}
 					{app.isStaffOnly ? (
 						<span
-							className="text-accent-text ml-2 inline-block rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-1.5 py-px align-middle text-[10px] font-extrabold tracking-[0.06em]"
-							// the tag is moderation-coloured whatever app the card belongs to
+							className="text-text ml-2 inline-block rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-1.5 py-px align-middle text-[10px] font-extrabold tracking-[0.06em]"
+							// the fill is moderation-coloured whatever app the card belongs to; on the current card's
+							// tint only --text holds the contrast the tag had
 							data-accent="moderation"
 						>
 							STAFF

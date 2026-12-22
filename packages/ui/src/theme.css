@@ -25,9 +25,10 @@
 	--color-text: var(--text);
 	--color-muted: var(--muted);
 	--color-accent: var(--accent);
-	/* accent for icons and large text: 3:1. Body-size text uses accent-text. */
+	/* accent for icons and large text. Body-size text uses accent-text. */
 	--color-accent-ink: color-mix(in srgb, var(--accent) var(--ink-mix), var(--text));
-	/* accent for body-size text: 4.5:1 on bg, surface, the accent tints, the navbar and the app pill */
+	/* accent for body-size text: 4.5:1 on bg, surface, the accent tints, the app pill and the navbar,
+	   resting and hovered */
 	--color-accent-text: color-mix(in srgb, var(--accent) var(--accent-text-mix), var(--text));
 	/* focus ring: 3:1 against every background a ring is drawn on */
 	--color-focus: color-mix(in srgb, var(--accent) var(--focus-mix), var(--text));

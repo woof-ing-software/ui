@@ -335,7 +335,7 @@ export function AccountPanel(props: AccountPanelProps) {
 					isActive
 						? 'bg-accent/16 text-accent-text font-semibold'
 						: isStaffSection
-							? 'bg-transparent font-semibold text-[#a99ce6] hover:[background:color-mix(in_srgb,var(--accent-moderation)_18%,transparent)]'
+							? 'text-accent-text bg-transparent font-semibold [--accent:var(--accent-moderation)] hover:bg-accent/18'
 							: 'text-muted hover:text-text bg-transparent font-semibold hover:bg-text/5',
 				)}
 				key={item.page}
@@ -459,7 +459,9 @@ export function AccountPanel(props: AccountPanelProps) {
 
 					{data.user.isStaff ? (
 						<div className="mt-2.5 rounded-xl border border-dashed p-1.75 [border-color:color-mix(in_srgb,var(--accent-moderation)_60%,transparent)] [background:color-mix(in_srgb,var(--accent-moderation)_11%,transparent)]">
-							<div className="mx-1.5 mb-0.75 text-[9.5px] font-extrabold tracking-wider text-[#a99ce6]">STAFF ONLY</div>
+							<div className="text-accent-text mx-1.5 mb-0.75 text-[9.5px] font-extrabold tracking-wider [--accent:var(--accent-moderation)]">
+								STAFF ONLY
+							</div>
 							{navLink(
 								{ page: 'experiments', label: 'Experiments', icon: <FlaskIcon className="size-[17px]" /> },
 								true,
