@@ -45,7 +45,8 @@ const menuItemStyles = cva({
 	],
 	variants: {
 		isDestructive: {
-			true: 'text-danger hover:bg-danger/12 hover:text-danger focus:bg-danger/12 focus:text-danger',
+			// on its own tint plain danger is 4.12:1 in the light theme, so the highlighted row leans toward --text
+			true: 'text-danger hover:bg-danger/12 hover:text-[color-mix(in_srgb,var(--danger)_85%,var(--text))] focus:bg-danger/12 focus:text-[color-mix(in_srgb,var(--danger)_85%,var(--text))]',
 		},
 	},
 });

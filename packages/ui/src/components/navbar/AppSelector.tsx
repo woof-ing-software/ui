@@ -32,12 +32,13 @@ const appCardStyles = cva({
 	],
 	variants: {
 		isCurrent: {
-			true: 'bg-[color-mix(in_srgb,var(--accent)_26%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_45%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_26%,transparent)]',
+			true: 'bg-[color-mix(in_srgb,var(--accent)_26%,transparent)] shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_45%,transparent)] hover:bg-[color-mix(in_srgb,var(--accent)_26%,transparent)] focus:bg-[color-mix(in_srgb,var(--accent)_26%,transparent)]',
 		},
 	},
 });
 
 // Card ink scales with the theme's --ink-mix: a fixed 75% accent is under 4.5:1 on the light tints.
+// The name and tick sit at 0.65, which the moderation accent needs on dark; the icon only needs 3:1.
 function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent: boolean }) {
 	return (
 		<RACMenuItem
@@ -56,7 +57,7 @@ function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent:
 				</span>
 			) : null}
 			<div className="flex-1">
-				<span className="block text-[13.5px] font-[650] text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]">
+				<span className="block text-[13.5px] font-[650] text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))]">
 					{app.name}
 					{app.isStaffOnly ? (
 						<span className="ml-2 inline-block rounded-full bg-[color-mix(in_srgb,var(--accent-moderation)_22%,transparent)] px-1.5 py-px align-middle text-[10px] font-extrabold tracking-[0.06em] text-[color-mix(in_srgb,var(--accent-moderation)_calc(var(--ink-mix)*0.45),var(--text))]">
@@ -74,7 +75,7 @@ function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent:
 			{isCurrent ? (
 				<span
 					aria-hidden
-					className="text-xs font-extrabold text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]"
+					className="text-xs font-extrabold text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))]"
 				>
 					✓
 				</span>
