@@ -44,7 +44,7 @@ export function SignInCard(props: SignInCardProps) {
 				</Badge>
 			) : null}
 			<RACButton
-				className="bg-accent text-on-accent focus-visible:outline-accent flex h-11.5 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[14.5px] font-bold shadow-[0_10px_24px_color-mix(in_srgb,var(--accent)_28%,transparent)] outline-0 transition-[filter] hover:brightness-106 focus-visible:outline-2 focus-visible:outline-offset-2 max-sm:h-12"
+				className="bg-accent text-on-accent outline-accent flex h-11.5 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-[14.5px] font-bold shadow-[0_10px_24px_color-mix(in_srgb,var(--accent)_28%,transparent)] outline-0 transition-[filter] hover:brightness-106 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 outline-offset-2 max-sm:h-12"
 				onPress={() => props.onPasskey()}
 			>
 				<PasskeyIcon className="size-[18px]" />
@@ -79,7 +79,7 @@ export function SignInCard(props: SignInCardProps) {
 					suffix={
 						<button
 							aria-label="Continue with email"
-							className="bg-surface-2 text-muted hover:text-text focus-visible:outline-accent grid size-8 cursor-pointer place-items-center rounded-full border-0 outline-0 transition-colors focus-visible:outline-2"
+							className="bg-surface-2 text-muted hover:text-text outline-accent grid size-8 cursor-pointer place-items-center rounded-full border-0 outline-0 transition-colors focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2"
 							type="submit"
 						>
 							<ArrowRightIcon className="size-4" />
@@ -120,7 +120,7 @@ export function SignInCard(props: SignInCardProps) {
 					</div>
 					<OrDivider className="my-3.5">other ways in</OrDivider>
 					<RACButton
-						className="bg-accent/16 text-accent-ink focus-visible:outline-accent mb-2.5 flex h-10.5 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-bold outline-0 transition-colors hover:bg-accent/22 focus-visible:outline-2 max-sm:h-11"
+						className="bg-accent/16 text-accent-ink outline-accent mb-2.5 flex h-10.5 w-full cursor-pointer items-center justify-center gap-2 rounded-full text-sm font-bold outline-0 transition-colors hover:bg-accent/22 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 max-sm:h-11"
 						onPress={() => props.onPasskey()}
 					>
 						<PasskeyIcon className="size-[17px]" />

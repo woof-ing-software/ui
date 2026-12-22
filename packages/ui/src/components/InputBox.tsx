@@ -16,9 +16,10 @@ const boxStyles = cva({
 				'border-line focus-within:border-[1.5px] focus-within:[border-color:color-mix(in_srgb,var(--accent)_60%,var(--line))] focus-within:shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_12%,transparent)]',
 			// permanently highlighted (the step's focal field)
 			active:
-				'border-[1.5px] [border-color:color-mix(in_srgb,var(--accent)_60%,var(--line))] shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_12%,transparent)]',
+				// these two tones look focused at rest, so focus needs its own cue: a ring
+				'border-[1.5px] [border-color:color-mix(in_srgb,var(--accent)_60%,var(--line))] shadow-[0_0_0_3px_color-mix(in_srgb,var(--accent)_12%,transparent)] outline-accent outline-offset-2 has-[input:focus-visible]:outline-2',
 			danger:
-				'border-[1.5px] [border-color:color-mix(in_srgb,var(--danger)_60%,var(--line))] shadow-[0_0_0_3px_color-mix(in_srgb,var(--danger)_10%,transparent)]',
+				'border-[1.5px] [border-color:color-mix(in_srgb,var(--danger)_60%,var(--line))] shadow-[0_0_0_3px_color-mix(in_srgb,var(--danger)_10%,transparent)] outline-danger outline-offset-2 has-[input:focus-visible]:outline-2',
 		},
 	},
 	defaultVariants: {

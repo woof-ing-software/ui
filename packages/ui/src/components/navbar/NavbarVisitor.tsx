@@ -9,6 +9,7 @@ import { Button as RACButton, DialogTrigger, Link as RACLink } from 'react-aria-
 
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { cva, cx } from '../../styles/cva.js';
+import { focusRingFallback } from '../../styles/focus-ring.js';
 import { Avatar } from '../Avatar.js';
 import { Button } from '../Button.js';
 import { Link } from '../Link.js';
@@ -23,7 +24,8 @@ const triggerStyles = cva({
 	base: [
 		'text-text flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent p-1 font-sans',
 		'hover:bg-text/8 pressed:bg-text/12 transition-colors',
-		'focus-visible:outline-focus outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+		'outline-accent outline-0 focus-visible:outline-2 outline-offset-2',
+		focusRingFallback,
 	],
 });
 

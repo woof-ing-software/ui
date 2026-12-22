@@ -84,7 +84,7 @@ export function EmailConsentStep(props: {
 				</span>
 			</NoticeBox>
 			<RACButton
-				className="border-danger/40 text-danger focus-visible:outline-danger mt-2.75 h-10 w-full cursor-pointer rounded-full border bg-transparent text-[13px] font-bold outline-0 transition-colors hover:bg-danger/8 focus-visible:outline-2"
+				className="border-danger/40 text-danger outline-danger mt-2.75 h-10 w-full cursor-pointer rounded-full border bg-transparent text-[13px] font-bold outline-0 transition-colors hover:bg-danger/8 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2"
 				onPress={() => props.onSkip()}
 			>
 				Continue without email
