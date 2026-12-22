@@ -194,7 +194,7 @@ export function DiffView(props: DiffViewProps) {
 			aria-label={label}
 			className={cx(
 				// the ring sits inside the border, so a clipping parent such as a dialog cannot cut it off
-				'bg-surface border-line text-text focus-visible:outline-accent overflow-auto rounded-xl border outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2',
+				'bg-surface border-line text-text focus-visible:outline-focus overflow-auto rounded-xl border outline-0 focus-visible:outline-2 focus-visible:-outline-offset-2',
 				className,
 			)}
 			ref={regionRef}

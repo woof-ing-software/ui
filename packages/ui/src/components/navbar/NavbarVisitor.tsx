@@ -23,7 +23,7 @@ const triggerStyles = cva({
 	base: [
 		'text-text flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent p-1 font-sans',
 		'hover:bg-text/8 pressed:bg-text/12 transition-colors',
-		'focus-visible:outline-accent outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
+		'focus-visible:outline-focus outline-0 focus-visible:outline-2 focus-visible:outline-offset-2',
 	],
 });
 
@@ -114,7 +114,7 @@ export function NavbarVisitor(props: NavbarVisitorProps) {
 
 			{user && props.appLinks?.length ? (
 				<div className="border-line border-t p-2">
-					{props.appName ? <SectionLabel className="text-accent-ink">{props.appName}</SectionLabel> : null}
+					{props.appName ? <SectionLabel className="text-accent-text">{props.appName}</SectionLabel> : null}
 					{props.appLinks.map((link) => (
 						<PanelLink key={link.id} {...link} />
 					))}
@@ -159,10 +159,7 @@ export function NavbarVisitor(props: NavbarVisitorProps) {
 					{/* "Visitor" as the username + accent login hint — guides toward the account slot */}
 					<span className="max-sm:hidden flex flex-col items-start text-left leading-[1.15]">
 						<span className="text-[13px] font-[650]">Visitor</span>
-						{/* closer to --text than accent-ink, to hold 4.5:1 on the nav tint and on the trigger's hover fill */}
-						<span className="text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.6),var(--text))] text-[10.5px] font-bold">
-							Log in
-						</span>
+						<span className="text-accent-text text-[10.5px] font-bold">Log in</span>
 					</span>
 					<ChevronDownIcon className="text-muted max-sm:hidden size-3" />
 				</RACButton>

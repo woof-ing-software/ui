@@ -4,10 +4,6 @@ import { cx } from '../../styles/cva.js';
 import { Link } from '../Link.js';
 import { PawIcon } from './icons.js';
 
-// Closer to --text than accent-ink, which is under 4.5:1 on the nav tint: on light for every accent,
-// on dark and black for the moderation accent.
-const BRAND_ACCENT = 'text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]';
-
 /**
  * The shared platform shell bar (layout.md): pinned, frosted, accent-tinted.
  * Purely presentational — compose NavbarBrand / AppSelector / NavbarSpacer /
@@ -33,10 +29,11 @@ export function NavbarBrand({ href = '/' }: { readonly href?: string }) {
 			href={href}
 			variant="default"
 		>
-			<PawIcon className={cx(BRAND_ACCENT, 'size-[21px]')} />
+			{/* accent-text, not accent-ink: on the nav tint accent-ink is under 3:1 for the moderation accent */}
+			<PawIcon className="text-accent-text size-[21px]" />
 			{/* visually hidden below sm, not removed: the icon-only link still needs its name */}
 			<span className="font-rounded max-sm:sr-only text-[17px] font-extrabold tracking-tight">
-				woof<b className={BRAND_ACCENT}>.ing</b>
+				woof<b className="text-accent-text">.ing</b>
 			</span>
 		</Link>
 	);

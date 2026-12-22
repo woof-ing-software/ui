@@ -8,7 +8,7 @@ const trackStyles = cva({
 	base: [
 		'border-line bg-surface-2 flex h-5.5 w-9.5 shrink-0 cursor-pointer items-center rounded-full border px-0.5 transition-colors',
 		'group-selected:border-transparent group-selected:bg-accent',
-		'group-focus-visible:outline-accent group-focus-visible:outline-2 group-focus-visible:outline-offset-2 outline-0',
+		'group-focus-visible:outline-focus group-focus-visible:outline-2 group-focus-visible:outline-offset-2 outline-0',
 		'forced-colors:outline-[Highlight]',
 	],
 });

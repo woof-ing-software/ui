@@ -74,7 +74,7 @@ export function StepUpDialog(props: StepUpDialogProps) {
 			<p className="mt-3.5 mb-0 text-center text-[11.5px]">
 				<span className="text-muted">Locked out? </span>
 				<button
-					className="text-accent-ink cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
+					className="text-accent-text cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
 					onClick={() => props.onVerify(active ?? options[0] ?? 'email', 'recovery')}
 					type="button"
 				>
@@ -116,7 +116,7 @@ export function StepUpDialog(props: StepUpDialogProps) {
 					<span className="flex items-center gap-1.75">
 						<b className="text-[13px] font-semibold">{STEP_UP_LABELS[option]}</b>
 						{isPasskey ? (
-							<span className="text-accent-ink bg-accent/16 rounded-full px-1.75 py-0.5 text-[8.5px] font-extrabold tracking-wider">
+							<span className="text-accent-text bg-accent/16 rounded-full px-1.75 py-0.5 text-[8.5px] font-extrabold tracking-wider">
 								FASTEST
 							</span>
 						) : null}
@@ -520,7 +520,7 @@ export function SuspensionReasonDialog(props: {
 			<p className="text-muted m-0 mb-3.5 text-[11.5px] leading-normal">
 				Only you can see it while it’s hidden. This doesn’t affect your{' '}
 				<button
-					className="text-accent-ink cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
+					className="text-accent-text cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
 					onClick={() => props.onStanding?.()}
 					type="button"
 				>

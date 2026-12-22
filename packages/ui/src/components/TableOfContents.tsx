@@ -4,17 +4,15 @@ import type { ReactNode } from 'react';
 import { useScrollSpy } from '../hooks/useScrollSpy.js';
 import { cva, cx } from '../styles/cva.js';
 
-// a step darker than accent-ink, which is under 4.5:1 at these sizes on the light theme
-const ACCENT_TEXT = '[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]';
 // same ring as styles/focus-ring.ts, written with CSS variants because these are native anchors
-const FOCUS = 'outline-accent outline-0 outline-offset-2 focus-visible:outline-2 forced-colors:outline-[Highlight]';
+const FOCUS = 'outline-focus outline-0 outline-offset-2 focus-visible:outline-2 forced-colors:outline-[Highlight]';
 
 const railLinkStyles = cva({
 	base: [FOCUS, 'block border-l-2 py-1.5 pl-3 text-[12.5px] leading-[1.35] no-underline transition-colors'],
 	variants: {
 		isActive: {
 			false: 'border-line text-muted hover:text-text',
-			true: ['border-accent font-semibold', ACCENT_TEXT],
+			true: 'border-accent text-accent-text font-semibold',
 		},
 	},
 });
@@ -100,7 +98,7 @@ export function TableOfContents({
 				{items.map((item) => (
 					<li key={item.id}>
 						<a
-							className={cx(FOCUS, ACCENT_TEXT, 'hover:text-text rounded-xs no-underline transition-colors')}
+							className={cx(FOCUS, 'text-accent-text hover:text-text rounded-xs no-underline transition-colors')}
 							href={`#${item.id}`}
 						>
 							{item.label}

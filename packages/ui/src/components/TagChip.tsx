@@ -25,8 +25,7 @@ const chipStyles = cva({
 		},
 		isSelected: {
 			false: 'border-line text-muted',
-			// ink is a step darker than accent-ink, which is under 4.5:1 on the tint in the light theme
-			true: 'bg-accent/14 forced-colors:border-[Highlight] [border-color:color-mix(in_srgb,var(--accent)_55%,var(--line))] [color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]',
+			true: 'bg-accent/14 forced-colors:border-[Highlight] [border-color:color-mix(in_srgb,var(--accent)_55%,var(--line))] text-accent-text',
 		},
 		isInteractive: {
 			true: 'cursor-pointer disabled:cursor-default disabled:opacity-45',

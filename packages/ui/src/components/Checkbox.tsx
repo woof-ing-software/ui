@@ -26,7 +26,7 @@ const boxStyles = cva({
 	base: [
 		'border-line mt-px grid size-[18px] shrink-0 place-items-center rounded-[5px] border-[1.5px] transition-colors',
 		'group-selected:border-accent group-selected:bg-accent',
-		'group-focus-visible:outline-accent outline-0 group-focus-visible:outline-2 group-focus-visible:outline-offset-2',
+		'group-focus-visible:outline-focus outline-0 group-focus-visible:outline-2 group-focus-visible:outline-offset-2',
 	],
 	variants: {
 		variant: {

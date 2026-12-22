@@ -11,7 +11,7 @@ const accountButtonStyles = cva({
 		'text-text flex cursor-pointer items-center gap-2 rounded-full border-0 bg-transparent py-1 pl-1 font-sans',
 		'pr-2.5 max-sm:pr-1', // the name is hidden below sm — keep the highlight pill symmetric around the avatar
 		'hover:bg-text/8 pressed:bg-text/12 transition-colors',
-		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
+		'focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
 	],
 });
 

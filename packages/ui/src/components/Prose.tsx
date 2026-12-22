@@ -15,10 +15,9 @@ const proseStyles = [
 	'[:where(&_:is(h4,h5,h6))]:mt-6 [:where(&_:is(h4,h5,h6))]:mb-2 [:where(&_:is(h4,h5,h6))]:text-base',
 	'[:where(&_strong)]:text-text [:where(&_strong)]:font-bold',
 
-	// underlined: links inside running text may not rely on colour alone. Darker than accent-ink,
-	// which falls short of 4.5:1 at body size on the light theme.
-	'[:where(&_a)]:[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.8),var(--text))] [:where(&_a)]:decoration-accent/50 [:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-2',
-	'[:where(&_a:hover)]:text-text [:where(&_a:focus-visible)]:outline-accent [:where(&_a:focus-visible)]:outline-2 [:where(&_a:focus-visible)]:outline-offset-2',
+	// underlined: links inside running text may not rely on colour alone
+	'[:where(&_a)]:text-accent-text [:where(&_a)]:decoration-accent/50 [:where(&_a)]:rounded-xs [:where(&_a)]:underline [:where(&_a)]:underline-offset-2',
+	'[:where(&_a:hover)]:text-text [:where(&_a:focus-visible)]:outline-focus [:where(&_a:focus-visible)]:outline-2 [:where(&_a:focus-visible)]:outline-offset-2',
 
 	'[:where(&_:is(ul,ol))]:mb-4.5 [:where(&_:is(ul,ol))]:pl-5.5 [:where(&_ul)]:list-disc [:where(&_ol)]:list-decimal',
 	'[:where(&_li+li)]:mt-1.75 [:where(&_li>:is(ul,ol))]:mt-1.75 [:where(&_li)>:is(ul,ol)]:mb-0 [:where(&_li)::marker]:text-muted',

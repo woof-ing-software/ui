@@ -16,10 +16,9 @@ import type { NavApp } from './types.js';
 
 const pillStyles = cva({
 	base: [
-		// the label is pill-ink scaled by the theme's --ink-mix: plain pill-ink is under 4.5:1 on the light pill
-		'bg-pill text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))] flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
+		'bg-pill text-accent-text flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
 		'hover:brightness-110',
-		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
+		'focus-visible:outline-focus focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
 	],
 });
 
@@ -37,8 +36,6 @@ const appCardStyles = cva({
 	},
 });
 
-// Card ink scales with the theme's --ink-mix: a fixed 75% accent is under 4.5:1 on the light tints.
-// The name and tick sit at 0.65, which the moderation accent needs on dark; the icon only needs 3:1.
 function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent: boolean }) {
 	return (
 		<RACMenuItem
@@ -49,18 +46,19 @@ function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent:
 			textValue={app.name}
 		>
 			{app.icon ? (
-				<span
-					aria-hidden
-					className="shrink-0 text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))] [&_svg]:size-[23px]"
-				>
+				<span aria-hidden className="shrink-0 text-accent-text [&_svg]:size-[23px]">
 					{app.icon}
 				</span>
 			) : null}
 			<div className="flex-1">
-				<span className="block text-[13.5px] font-[650] text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))]">
+				<span className="block text-[13.5px] font-[650] text-accent-text">
 					{app.name}
 					{app.isStaffOnly ? (
-						<span className="ml-2 inline-block rounded-full bg-[color-mix(in_srgb,var(--accent-moderation)_22%,transparent)] px-1.5 py-px align-middle text-[10px] font-extrabold tracking-[0.06em] text-[color-mix(in_srgb,var(--accent-moderation)_calc(var(--ink-mix)*0.45),var(--text))]">
+						<span
+							className="text-accent-text ml-2 inline-block rounded-full bg-[color-mix(in_srgb,var(--accent)_22%,transparent)] px-1.5 py-px align-middle text-[10px] font-extrabold tracking-[0.06em]"
+							// the tag is moderation-coloured whatever app the card belongs to
+							data-accent="moderation"
+						>
 							STAFF
 						</span>
 					) : null}
@@ -73,10 +71,7 @@ function AppCard({ app, isCurrent }: { readonly app: NavApp; readonly isCurrent:
 				) : null}
 			</div>
 			{isCurrent ? (
-				<span
-					aria-hidden
-					className="text-xs font-extrabold text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))]"
-				>
+				<span aria-hidden className="text-xs font-extrabold text-accent-text">
 					✓
 				</span>
 			) : null}
