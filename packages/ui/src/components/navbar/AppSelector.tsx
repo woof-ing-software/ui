@@ -9,6 +9,7 @@ import {
 
 import { useMediaQuery } from '../../hooks/useMediaQuery.js';
 import { cva, cx } from '../../styles/cva.js';
+import { focusRingFallback } from '../../styles/focus-ring.js';
 import { Popover } from '../Popover.js';
 import { Sheet } from '../Sheet.js';
 import { ChevronDownIcon } from './icons.js';
@@ -19,7 +20,8 @@ const pillStyles = cva({
 		// the label is pill-ink scaled by the theme's --ink-mix: plain pill-ink is under 4.5:1 on the light pill
 		'bg-pill text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))] flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
 		'hover:brightness-110',
-		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
+		'outline-accent focus-visible:outline-2 outline-offset-2 outline-0',
+		focusRingFallback,
 	],
 });
 

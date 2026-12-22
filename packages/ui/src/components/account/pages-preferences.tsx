@@ -189,7 +189,7 @@ export function AppearancePage() {
 									onPress={() => panel.act({ type: 'appearance', patch: { theme: theme.id } })}
 								>
 									<span
-										className={`border-line block h-[84px] w-[132px] overflow-hidden rounded-xl border group-focus-visible:outline-2 group-focus-visible:outline-accent ${isSelected ? 'shadow-[0_0_0_2.5px_var(--accent)]' : ''}`}
+										className={`border-line block h-[84px] w-[132px] overflow-hidden rounded-xl border outline-accent group-focus-visible:outline-2 group-[:focus-visible:not([data-focused])]:outline-2 ${isSelected ? 'shadow-[0_0_0_2.5px_var(--accent)]' : ''}`}
 										style={{ background: theme.bg }}
 									>
 										<span

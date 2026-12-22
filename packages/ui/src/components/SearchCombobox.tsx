@@ -80,7 +80,7 @@ function SearchInput(props: SearchInputProps) {
 				className={cx(
 					'bg-text/7 border-line text-text placeholder:text-muted h-8.5 w-full rounded-full border pr-8.5 pl-8.25 font-sans text-[13px] outline-0 transition-colors',
 					'focus:bg-surface focus:[border-color:color-mix(in_srgb,var(--accent)_45%,var(--line))]',
-					'focus-visible:outline-accent focus-visible:outline-2 focus-visible:-outline-offset-1',
+					'outline-accent focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 -outline-offset-1',
 				)}
 				enterKeyHint="search"
 				onFocus={() => props.onFocus?.()}
