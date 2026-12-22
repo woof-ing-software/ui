@@ -3,8 +3,9 @@ import type { ReactNode } from 'react';
 import { cva } from '../styles/cva.js';
 import type { VariantProps } from '../styles/cva.js';
 
-// a step darker than accent-ink, which is under 4.5:1 at 10px on these tints in the light theme
-const ACCENT_TEXT = '[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]';
+// Closer to --text than accent-ink, which is under 4.5:1 at 10px on these tints: on light for most
+// accents, on dark and black for the moderation accent.
+const ACCENT_TEXT = 'text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]';
 
 const badgeStyles = cva({
 	base: 'inline-flex items-center gap-1.5 rounded-full px-2 py-0.5 text-[10px] font-extrabold tracking-wider whitespace-nowrap uppercase',

@@ -159,7 +159,10 @@ export function NavbarVisitor(props: NavbarVisitorProps) {
 					{/* "Visitor" as the username + accent login hint — guides toward the account slot */}
 					<span className="max-sm:hidden flex flex-col items-start text-left leading-[1.15]">
 						<span className="text-[13px] font-[650]">Visitor</span>
-						<span className="text-accent-ink text-[10.5px] font-bold">Log in</span>
+						{/* closer to --text than accent-ink, to hold 4.5:1 on the nav tint and on the trigger's hover fill */}
+						<span className="text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.6),var(--text))] text-[10.5px] font-bold">
+							Log in
+						</span>
 					</span>
 					<ChevronDownIcon className="text-muted max-sm:hidden size-3" />
 				</RACButton>

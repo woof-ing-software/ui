@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import type { StyleWithVars } from '../styles/style-props.js';
 import { Badge } from './Badge.js';
 
 const meta = {
@@ -45,6 +46,11 @@ export const ScopedAccent: Story = {
 					</span>
 				</div>
 			))}
+			{/* a colour outside the app palette, as a consumer scoping its own category colour would set */}
+			<div className="flex items-center gap-2" style={{ '--accent': '#9fd66b' } as StyleWithVars}>
+				<Badge variant="accent">custom</Badge>
+				<Badge variant="accent-outline">outline</Badge>
+			</div>
 		</div>
 	),
 };

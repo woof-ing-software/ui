@@ -17,7 +17,7 @@ import type { NavApp } from './types.js';
 const pillStyles = cva({
 	base: [
 		// the label is pill-ink scaled by the theme's --ink-mix: plain pill-ink is under 4.5:1 on the light pill
-		'bg-pill [color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))] flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
+		'bg-pill text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.65),var(--text))] flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
 		'hover:brightness-110',
 		'focus-visible:outline-accent focus-visible:outline-2 focus-visible:outline-offset-2 outline-0',
 	],

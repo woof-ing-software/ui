@@ -4,6 +4,10 @@ import { cx } from '../../styles/cva.js';
 import { Link } from '../Link.js';
 import { PawIcon } from './icons.js';
 
+// Closer to --text than accent-ink, which is under 4.5:1 on the nav tint: on light for every accent,
+// on dark and black for the moderation accent.
+const BRAND_ACCENT = 'text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]';
+
 /**
  * The shared platform shell bar (layout.md): pinned, frosted, accent-tinted.
  * Purely presentational — compose NavbarBrand / AppSelector / NavbarSpacer /
@@ -24,12 +28,15 @@ export function Navbar({ children, className }: { readonly children: ReactNode; 
 
 export function NavbarBrand({ href = '/' }: { readonly href?: string }) {
 	return (
-		<Link className="text-text flex items-center gap-2 no-underline hover:no-underline" href={href} variant="default">
-			<PawIcon className="text-accent-ink size-[21px]" />
+		<Link
+			className="text-text hover:text-text flex items-center gap-2 no-underline hover:no-underline"
+			href={href}
+			variant="default"
+		>
+			<PawIcon className={cx(BRAND_ACCENT, 'size-[21px]')} />
 			{/* visually hidden below sm, not removed: the icon-only link still needs its name */}
 			<span className="font-rounded max-sm:sr-only text-[17px] font-extrabold tracking-tight">
-				{/* a step darker than accent-ink, which is under 4.5:1 on the nav tint in the light theme */}
-				woof<b className="[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]">.ing</b>
+				woof<b className={BRAND_ACCENT}>.ing</b>
 			</span>
 		</Link>
 	);
