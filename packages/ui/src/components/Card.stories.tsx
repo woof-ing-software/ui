@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { Badge } from './Badge.js';
-import { Card } from './Card.js';
+import { Card, CardLink } from './Card.js';
 
 const meta = {
 	title: 'Components/Card',
@@ -55,24 +55,21 @@ const TRAILS = [
 	{ title: 'River walk through the beech wood', meta: '6.1 km · easy', tag: 'Woods' },
 ] as const;
 
-/** With `href` the whole card is one link: hover lifts it, keyboard focus rings it. `aria-labelledby` keeps the link name to the title. */
-export const AsLink: Story = {
+/**
+ * A `CardLink` in the title of a static card: a click anywhere follows it, hover lifts the card and
+ * keyboard focus rings it, and assistive technology hears the title as the link, not the whole card.
+ */
+export const WithCardLink: Story = {
 	render: (args) => (
 		<ul className="grid max-w-4xl grid-cols-3 gap-3.5">
 			{TRAILS.map((trail) => (
 				<li className="flex" key={trail.title}>
-					<Card
-						{...args}
-						aria-labelledby={`trail-${trail.tag}`}
-						className="flex w-full flex-col"
-						href="#"
-						padding="none"
-					>
+					<Card {...args} as="article" className="flex w-full flex-col" padding="none">
 						<div aria-hidden className="h-32 [background:linear-gradient(160deg,var(--accent),var(--surface-2))]" />
 						<div className="flex flex-1 flex-col gap-2 px-4 pt-3.5 pb-4">
 							<Badge className="self-start">{trail.tag}</Badge>
-							<h3 className="text-[15.5px] leading-snug font-bold tracking-tight" id={`trail-${trail.tag}`}>
-								{trail.title}
+							<h3 className="text-[15.5px] leading-snug font-bold tracking-tight">
+								<CardLink href="#">{trail.title}</CardLink>
 							</h3>
 							<p className="text-muted mt-auto pt-1 text-xs">{trail.meta}</p>
 						</div>
@@ -80,6 +77,19 @@ export const AsLink: Story = {
 				</li>
 			))}
 		</ul>
+	),
+};
+
+/** With `href` the whole card is one link, named by everything in it. Keep that for short cards. */
+export const AsLink: Story = {
+	render: (args) => (
+		<div className="grid max-w-3xl grid-cols-3 gap-3.5">
+			{TRAILS.map((trail) => (
+				<Card key={trail.title} {...args} href="#" padding="sm">
+					<span className="text-sm font-bold">{trail.tag}</span>
+				</Card>
+			))}
+		</div>
 	),
 };
 

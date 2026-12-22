@@ -149,3 +149,5 @@ export { SearchCombobox, SearchComboboxItem } from './components/SearchCombobox.
 export type { SearchComboboxItemProps, SearchComboboxProps } from './components/SearchCombobox.js';
 export { DiffView } from './components/DiffView.js';
 export type { DiffViewProps } from './components/DiffView.js';
+export { CardLink } from './components/Card.js';
+export type { CardLinkProps } from './components/Card.js';
