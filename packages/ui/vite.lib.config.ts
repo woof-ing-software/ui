@@ -16,6 +16,14 @@ export default defineConfig({
 			fileName: 'index',
 		},
 		rolldownOptions: {
+			// One output file per source module, so a consumer's bundler can drop the components it does
+			// not import and split the rest across its own chunks. `sideEffects` in package.json makes
+			// that safe: only the CSS files have side effects.
+			output: {
+				preserveModules: true,
+				preserveModulesRoot: 'src',
+				entryFileNames: '[name].js',
+			},
 			external: [
 				'react',
 				'react-dom',
