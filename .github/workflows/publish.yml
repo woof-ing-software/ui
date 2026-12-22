@@ -1,0 +1,92 @@
+name: Publish
+
+# Publishes packages/ui to GitHub Packages as @woof-ing-software/ui, at the version in its
+# package.json. Run it by hand from main, or push a tag `v<that version>`.
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  checks:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/ci.yml
+    permissions:
+      contents: read
+
+  publish:
+    name: Publish to GitHub Packages
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    env:
+      REGISTRY: https://npm.pkg.github.com
+      # the job's own token: no personal token and no repository secret
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: pnpm
+          registry-url: https://npm.pkg.github.com
+          scope: '@woof-ing-software'
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Read the version to publish
+        id: version
+        run: |
+          name=$(node -p "require('./packages/ui/package.json').name")
+          version=$(node -p "require('./packages/ui/package.json').version")
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "Publishing $name@$version"
+
+      - name: A tag must match the version
+        if: github.ref_type == 'tag'
+        env:
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          if [ "$TAG" != "v$VERSION" ]; then
+            echo "::error::Tag $TAG does not match packages/ui version $VERSION"
+            exit 1
+          fi
+
+      - name: Refuse a version that is already published
+        env:
+          NAME: ${{ steps.version.outputs.name }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          # exits non-zero when the package or the version does not exist yet, which is the good case
+          published=$(npm view "$NAME@$VERSION" version --registry "$REGISTRY" 2>/dev/null || true)
+          if [ "$published" = "$VERSION" ]; then
+            echo "::error::$NAME@$VERSION is already published. Bump the version in packages/ui/package.json."
+            exit 1
+          fi
+
+      - run: pnpm --filter @woof-ing-software/ui build
+
+      - name: Add the licence, readme and changelog to the package
+        run: cp LICENSE README.md CHANGELOG.md packages/ui/
+
+      # --no-git-checks: a tag checkout is a detached HEAD, and the copied files make the tree dirty
+      - name: Publish
+        working-directory: packages/ui
+        run: pnpm publish --no-git-checks

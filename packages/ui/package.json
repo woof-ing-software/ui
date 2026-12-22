@@ -1,10 +1,16 @@
 {
-	"name": "@woofing/ui",
+	"name": "@woof-ing-software/ui",
 	"version": "0.1.0",
 	"description": "woof.ing design system — tokens, themes, and accessible components on react-aria-components",
 	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/woof-ing-software/ui.git",
+		"directory": "packages/ui"
+	},
 	"files": [
-		"dist"
+		"dist",
+		"CHANGELOG.md"
 	],
 	"type": "module",
 	"sideEffects": [
@@ -18,10 +24,14 @@
 		"./tokens.css": "./dist/tokens.css",
 		"./theme.css": "./dist/theme.css"
 	},
+	"publishConfig": {
+		"registry": "https://npm.pkg.github.com"
+	},
 	"scripts": {
 		"build": "vite build --config vite.lib.config.ts && cp src/tokens.css src/theme.css dist/",
 		"storybook": "storybook dev -p 6006",
-		"storybook:build": "storybook build"
+		"storybook:build": "storybook build",
+		"typecheck": "tsc --noEmit -p tsconfig.json"
 	},
 	"dependencies": {
 		"cva": "1.0.0-beta.8",
