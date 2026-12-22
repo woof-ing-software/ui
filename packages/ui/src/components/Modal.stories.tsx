@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { DialogTrigger } from 'react-aria-components';
 
+import { useMediaQuery } from '../hooks/useMediaQuery.js';
 import { Button } from './Button.js';
 import { DiffView } from './DiffView.js';
 import { Modal, ModalHeading } from './Modal.js';
@@ -93,11 +94,13 @@ Allow two hours.
 Dogs are welcome on a lead.
 `;
 
-function CompareDialog({ layout }: { readonly layout: 'split' | 'stacked' }) {
+function CompareDialog(props: { readonly layout: 'responsive' | 'split' | 'stacked' }) {
+	const isPhone = useMediaQuery('(max-width: 639px)');
+	const layout = props.layout === 'responsive' ? (isPhone ? 'stacked' : 'split') : props.layout;
 	return (
 		<DialogTrigger defaultOpen>
 			<Button variant="secondary">Compare versions</Button>
-			<Modal size={layout === 'split' ? '2xl' : 'lg'}>
+			<Modal size={props.layout === 'stacked' ? 'lg' : '2xl'}>
 				<div className="flex items-baseline gap-3">
 					<ModalHeading>Compare versions</ModalHeading>
 					<span className="text-muted text-xs">2 versions</span>
@@ -121,15 +124,21 @@ function CompareDialog({ layout }: { readonly layout: 'split' | 'stacked' }) {
 	);
 }
 
-/** `size="2xl"` holds a side-by-side `DiffView`. The story opens the dialog on load. */
+/**
+ * The pattern to copy: `size="2xl"` with a `DiffView` that is side by side from `sm` up and stacked
+ * below it, where the dialog is a bottom sheet and two columns no longer fit. The switch is
+ * `useMediaQuery('(max-width: 639px)')`. The story opens the dialog on load.
+ */
+export const Compare: Story = {
+	render: () => <CompareDialog layout="responsive" />,
+};
+
+/** Split at every width, to show the `2xl` size on its own. */
 export const CompareSplit: Story = {
 	render: () => <CompareDialog layout="split" />,
 };
 
-/**
- * A stacked `DiffView`, the layout to switch to below `sm`, where the dialog is a bottom sheet
- * and two columns no longer fit. `useMediaQuery('(max-width: 639px)')` makes that switch.
- */
+/** Stacked at every width, in an `lg` dialog. */
 export const CompareStacked: Story = {
 	render: () => <CompareDialog layout="stacked" />,
 };

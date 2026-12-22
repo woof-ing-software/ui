@@ -59,8 +59,9 @@ export type ModalProps = Omit<RACModalOverlayProps, 'children'> &
  * anchors to the bottom edge as a sheet — grab handle, swipe-down or Cancel to dismiss.
  *
  * `size` caps the width from `sm` up: 330, 356 (default), 420, 640 and 880px. Below `sm`
- * every size is the same full-width sheet. A dialog taller than the viewport scrolls with
- * the backdrop, so give long content its own `max-h-*` if its heading should stay put.
+ * every size is the same full-width sheet. From `sm` up a dialog taller than the viewport
+ * scrolls with the backdrop; below it the sheet scrolls, capped at 85dvh. Give long content
+ * its own `max-h-*` if the dialog's heading should stay put.
  */
 export function Modal({ 'aria-label': ariaLabel, children, className, size, ...props }: ModalProps) {
 	const modalRef = useRef<HTMLDivElement>(null);
