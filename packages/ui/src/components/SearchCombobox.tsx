@@ -1,8 +1,10 @@
 import { ArrowRight, LoaderCircle, Search } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import {
+	ButtonContext,
 	Collection,
+	ComboBoxStateContext,
 	Header,
 	ComboBox as RACComboBox,
 	Input as RACInput,
@@ -26,7 +28,16 @@ const ROW =
 	'border-line cursor-pointer border-t no-underline outline-0 transition-colors hover:bg-text/5 focus:bg-accent/15';
 
 export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
+	/**
+	 * Controls shown after the input, e.g. a button that closes a collapsible search field. Put them
+	 * here, not beside the component: while results are open react-aria hides everything outside the
+	 * input and the dropdown from assistive technology, and only this slot is kept reachable.
+	 * react-aria renders a combobox's children twice, so a mount effect in here runs twice.
+	 */
+	readonly after?: ReactNode;
 	readonly 'aria-label': string;
+	/** Focuses the input on mount. With a query already in `inputValue` that also opens the dropdown. */
+	readonly autoFocus?: boolean;
 	/** Renders one result as a `SearchComboboxItem`. */
 	children(item: TItem): ReactElement;
 	readonly className?: string;
@@ -66,7 +77,7 @@ export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
 
 type SearchInputProps = Pick<
 	SearchComboboxProps<{ readonly id: Key }>,
-	'inputRef' | 'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
+	'autoFocus' | 'inputRef' | 'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
 >;
 
 function SearchInput(props: SearchInputProps) {
@@ -74,12 +85,13 @@ function SearchInput(props: SearchInputProps) {
 	// ours and clears the highlight as it opens the result, so it has to be read on the way in.
 	const hadHighlight = useRef(false);
 	return (
-		<div className="relative">
+		<div className="relative min-w-0 flex-1">
 			<Search
 				aria-hidden
 				className="text-muted pointer-events-none absolute top-1/2 left-3 size-[15px] -translate-y-1/2"
 			/>
 			<RACInput
+				autoFocus={props.autoFocus}
 				className={cx(
 					'bg-text/7 border-line text-text placeholder:text-muted h-8.5 w-full rounded-full border pr-8.5 pl-8.25 font-sans text-[13px] outline-0 transition-colors',
 					'focus:bg-surface focus:[border-color:color-mix(in_srgb,var(--accent)_45%,var(--line))]',
@@ -129,6 +141,26 @@ function SearchInput(props: SearchInputProps) {
 }
 
 /**
+ * Keeps the `after` controls usable beside an open list.
+ *
+ * `data-react-aria-top-layer` is a react-aria internal (it is how toasts stay reachable): its
+ * hide-outside pass skips elements that carry it. It also exempts them from outside-press and
+ * focus-containment checks, so it is set only while this list is open, or the controls would
+ * stay live behind an unrelated modal. Recheck it when react-aria-components is upgraded.
+ *
+ * The context reset stops a button in the slot from becoming the combobox's own trigger, which
+ * react-aria would otherwise make of any Button inside a ComboBox.
+ */
+function AfterSlot(props: { readonly children: ReactNode }) {
+	const isOpen = useContext(ComboBoxStateContext)?.isOpen ?? false;
+	return (
+		<span className="contents" data-react-aria-top-layer={isOpen ? 'true' : undefined}>
+			<ButtonContext.Provider value={null}>{props.children}</ButtonContext.Provider>
+		</span>
+	);
+}
+
+/**
  * Search box with a dropdown of results, built on react-aria's ComboBox: arrow keys move
  * through results, Enter opens the highlighted one, Escape closes.
  *
@@ -157,7 +189,7 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 			// a blank query has nothing to show, so the dropdown stays shut until there is one
 			allowsEmptyCollection={hasQuery}
 			aria-label={props['aria-label']}
-			className={props.className}
+			className={cx('flex items-center gap-1', props.className)}
 			// results arrive filtered; without this react-aria filters them again by text
 			defaultFilter={() => true}
 			inputValue={inputValue}
@@ -174,12 +206,14 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 			shouldFocusWrap
 		>
 			<SearchInput
+				autoFocus={props.autoFocus}
 				inputRef={props.inputRef}
 				isLoading={isLoading}
 				onFocus={() => props.onFocus?.()}
 				onSubmit={(query) => props.onSubmit?.(query)}
 				placeholder={props.placeholder}
 			/>
+			{props.after ? <AfterSlot>{props.after}</AfterSlot> : null}
 			<Popover
 				className="w-[400px] max-w-[calc(100vw-1.5rem)] min-w-(--trigger-width) overflow-hidden"
 				offset={10}
