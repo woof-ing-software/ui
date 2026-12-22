@@ -26,7 +26,15 @@ const ROW =
 	'border-line cursor-pointer border-t no-underline outline-0 transition-colors hover:bg-text/5 focus:bg-accent/15';
 
 export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
+	/**
+	 * Controls shown after the input, e.g. a button that closes a collapsible search field. Put them
+	 * here, not beside the component: while results are open react-aria hides everything outside the
+	 * input and the dropdown from assistive technology, and only this slot is kept reachable.
+	 */
+	readonly after?: ReactNode;
 	readonly 'aria-label': string;
+	/** Focuses the input on mount. */
+	readonly autoFocus?: boolean;
 	/** Renders one result as a `SearchComboboxItem`. */
 	children(item: TItem): ReactElement;
 	readonly className?: string;
@@ -66,7 +74,7 @@ export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
 
 type SearchInputProps = Pick<
 	SearchComboboxProps<{ readonly id: Key }>,
-	'inputRef' | 'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
+	'autoFocus' | 'inputRef' | 'isLoading' | 'onFocus' | 'onSubmit' | 'placeholder'
 >;
 
 function SearchInput(props: SearchInputProps) {
@@ -74,12 +82,13 @@ function SearchInput(props: SearchInputProps) {
 	// ours and clears the highlight as it opens the result, so it has to be read on the way in.
 	const hadHighlight = useRef(false);
 	return (
-		<div className="relative">
+		<div className="relative min-w-0 flex-1">
 			<Search
 				aria-hidden
 				className="text-muted pointer-events-none absolute top-1/2 left-3 size-[15px] -translate-y-1/2"
 			/>
 			<RACInput
+				autoFocus={props.autoFocus}
 				className={cx(
 					'bg-text/7 border-line text-text placeholder:text-muted h-8.5 w-full rounded-full border pr-8.5 pl-8.25 font-sans text-[13px] outline-0 transition-colors',
 					'focus:bg-surface focus:[border-color:color-mix(in_srgb,var(--accent)_45%,var(--line))]',
@@ -157,7 +166,7 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 			// a blank query has nothing to show, so the dropdown stays shut until there is one
 			allowsEmptyCollection={hasQuery}
 			aria-label={props['aria-label']}
-			className={props.className}
+			className={cx('flex items-center gap-1', props.className)}
 			// results arrive filtered; without this react-aria filters them again by text
 			defaultFilter={() => true}
 			inputValue={inputValue}
@@ -174,12 +183,19 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 			shouldFocusWrap
 		>
 			<SearchInput
+				autoFocus={props.autoFocus}
 				inputRef={props.inputRef}
 				isLoading={isLoading}
 				onFocus={() => props.onFocus?.()}
 				onSubmit={(query) => props.onSubmit?.(query)}
 				placeholder={props.placeholder}
 			/>
+			{props.after ? (
+				// react-aria's hide-outside pass skips elements carrying this attribute
+				<span className="contents" data-react-aria-top-layer="true">
+					{props.after}
+				</span>
+			) : null}
 			<Popover
 				className="w-[400px] max-w-[calc(100vw-1.5rem)] min-w-(--trigger-width) overflow-hidden"
 				offset={10}

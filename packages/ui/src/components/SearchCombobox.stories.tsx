@@ -1,7 +1,9 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import { IconButton } from './Button.js';
 import { SearchCombobox, SearchComboboxItem } from './SearchCombobox.js';
 
 type Walk = {
@@ -37,11 +39,13 @@ function highlight(title: string, query: string): ReactNode {
 type DemoProps = {
 	/** Never finishes searching, to hold the loading state. */
 	readonly isStuck?: boolean;
+	/** Adds a close button in the `after` slot, as a collapsible mobile field has. */
+	readonly withClose?: boolean;
 	readonly withMedia?: boolean;
 };
 
 /** Stands in for a real search: filters a fixed list after a short delay. */
-function SearchDemo({ isStuck = false, withMedia = true }: DemoProps) {
+function SearchDemo({ isStuck = false, withClose = false, withMedia = true }: DemoProps) {
 	const [query, setQuery] = useState('');
 	const [results, setResults] = useState<readonly Walk[]>([]);
 	const [isLoading, setIsLoading] = useState(false);
@@ -70,6 +74,13 @@ function SearchDemo({ isStuck = false, withMedia = true }: DemoProps) {
 	return (
 		<div className="flex h-[340px] w-80 flex-col gap-3">
 			<SearchCombobox
+				after={
+					withClose ? (
+						<IconButton aria-label="Close search" onPress={() => setQuery('')}>
+							<X aria-hidden />
+						</IconButton>
+					) : undefined
+				}
 				aria-label="Search walks"
 				heading={`Walks matching “${query.trim()}”`}
 				inputValue={query}
@@ -119,6 +130,16 @@ export const Default: Story = {};
 export const WithoutMedia: Story = {
 	args: {
 		withMedia: false,
+	},
+};
+
+/**
+ * A control in the `after` slot stays reachable by assistive technology while results are open.
+ * The same button placed next to the component would be hidden then.
+ */
+export const WithCloseButton: Story = {
+	args: {
+		withClose: true,
 	},
 };
 
