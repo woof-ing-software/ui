@@ -1,8 +1,10 @@
 import { ArrowRight, LoaderCircle, Search } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useContext, useRef, useState } from 'react';
 import type { ReactElement, ReactNode, Ref } from 'react';
 import {
+	ButtonContext,
 	Collection,
+	ComboBoxStateContext,
 	Header,
 	ComboBox as RACComboBox,
 	Input as RACInput,
@@ -30,10 +32,11 @@ export type SearchComboboxProps<TItem extends { readonly id: Key }> = {
 	 * Controls shown after the input, e.g. a button that closes a collapsible search field. Put them
 	 * here, not beside the component: while results are open react-aria hides everything outside the
 	 * input and the dropdown from assistive technology, and only this slot is kept reachable.
+	 * react-aria renders a combobox's children twice, so a mount effect in here runs twice.
 	 */
 	readonly after?: ReactNode;
 	readonly 'aria-label': string;
-	/** Focuses the input on mount. */
+	/** Focuses the input on mount. With a query already in `inputValue` that also opens the dropdown. */
 	readonly autoFocus?: boolean;
 	/** Renders one result as a `SearchComboboxItem`. */
 	children(item: TItem): ReactElement;
@@ -138,6 +141,26 @@ function SearchInput(props: SearchInputProps) {
 }
 
 /**
+ * Keeps the `after` controls usable beside an open list.
+ *
+ * `data-react-aria-top-layer` is a react-aria internal (it is how toasts stay reachable): its
+ * hide-outside pass skips elements that carry it. It also exempts them from outside-press and
+ * focus-containment checks, so it is set only while this list is open, or the controls would
+ * stay live behind an unrelated modal. Recheck it when react-aria-components is upgraded.
+ *
+ * The context reset stops a button in the slot from becoming the combobox's own trigger, which
+ * react-aria would otherwise make of any Button inside a ComboBox.
+ */
+function AfterSlot(props: { readonly children: ReactNode }) {
+	const isOpen = useContext(ComboBoxStateContext)?.isOpen ?? false;
+	return (
+		<span className="contents" data-react-aria-top-layer={isOpen ? 'true' : undefined}>
+			<ButtonContext.Provider value={null}>{props.children}</ButtonContext.Provider>
+		</span>
+	);
+}
+
+/**
  * Search box with a dropdown of results, built on react-aria's ComboBox: arrow keys move
  * through results, Enter opens the highlighted one, Escape closes.
  *
@@ -190,12 +213,7 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 				onSubmit={(query) => props.onSubmit?.(query)}
 				placeholder={props.placeholder}
 			/>
-			{props.after ? (
-				// react-aria's hide-outside pass skips elements carrying this attribute
-				<span className="contents" data-react-aria-top-layer="true">
-					{props.after}
-				</span>
-			) : null}
+			{props.after ? <AfterSlot>{props.after}</AfterSlot> : null}
 			<Popover
 				className="w-[400px] max-w-[calc(100vw-1.5rem)] min-w-(--trigger-width) overflow-hidden"
 				offset={10}
