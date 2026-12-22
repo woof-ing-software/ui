@@ -19,7 +19,7 @@ const pillStyles = cva({
 	base: [
 		'bg-pill text-accent-text flex cursor-pointer items-center gap-1.5 rounded-full border-0 px-3 py-[7px] font-sans text-sm font-[650] whitespace-nowrap',
 		'hover:brightness-110',
-		'outline-accent focus-visible:outline-2 outline-offset-2 outline-0',
+		'outline-focus focus-visible:outline-2 outline-offset-2 outline-0',
 		focusRingFallback,
 	],
 });

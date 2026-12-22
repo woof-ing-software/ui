@@ -28,7 +28,7 @@ const boxStyles = cva({
 		'group-selected:border-accent group-selected:bg-accent',
 		// The arbitrary group variant is the no-JavaScript fallback (see focusRingFallback). It names
 		// react-aria's own hidden input, so a link inside the label does not ring the box.
-		'outline-accent outline-0 outline-offset-2 group-focus-visible:outline-2 group-[:has(>span>input:focus-visible):not([data-focused])]:outline-2',
+		'outline-focus outline-0 outline-offset-2 group-focus-visible:outline-2 group-[:has(>span>input:focus-visible):not([data-focused])]:outline-2',
 	],
 	variants: {
 		variant: {
