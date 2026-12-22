@@ -66,6 +66,12 @@ export const ScopedAccent: Story = {
 					</Breadcrumbs>
 				</div>
 			))}
+			<Breadcrumbs {...args} aria-label="Breadcrumbs, one crumb with its own colour">
+				<Breadcrumb href="#">Guides</Breadcrumb>
+				<Breadcrumb href="#" style={{ '--accent': 'var(--accent-support)' }} variant="accent">
+					scoped on the crumb
+				</Breadcrumb>
+			</Breadcrumbs>
 		</div>
 	),
 };
