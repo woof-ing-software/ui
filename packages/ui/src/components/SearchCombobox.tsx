@@ -74,14 +74,7 @@ function SearchInput(props: SearchInputProps) {
 	// ours and clears the highlight as it opens the result, so it has to be read on the way in.
 	const hadHighlight = useRef(false);
 	return (
-		<div
-			className="relative"
-			onKeyDownCapture={(event) => {
-				if (event.key === 'Enter' && event.target instanceof HTMLInputElement) {
-					hadHighlight.current = event.target.hasAttribute('aria-activedescendant');
-				}
-			}}
-		>
+		<div className="relative">
 			<Search
 				aria-hidden
 				className="text-muted pointer-events-none absolute top-1/2 left-3 size-[15px] -translate-y-1/2"
@@ -96,17 +89,30 @@ function SearchInput(props: SearchInputProps) {
 				onFocus={() => props.onFocus?.()}
 				onKeyDown={(event) => {
 					// Enter on a highlighted result is react-aria's to handle; Enter on none runs the search
-					const query = event.currentTarget.value;
-					if (
-						event.key === 'Enter' &&
-						!event.nativeEvent.isComposing &&
-						!hadHighlight.current &&
-						query.trim() !== '' &&
-						props.onSubmit
-					) {
-						// handled here, so an enclosing form must not submit as well
+					if (event.key !== 'Enter' || event.nativeEvent.isComposing || !props.onSubmit) {
+						return;
+					}
+
+					// A held key repeats. The first press already submitted or opened a result, so the
+					// repeats do nothing, and must not submit an enclosing form either.
+					if (event.repeat) {
 						event.preventDefault();
-						props.onSubmit(query);
+						return;
+					}
+
+					const query = event.currentTarget.value;
+					if (hadHighlight.current || query.trim() === '') {
+						return;
+					}
+
+					// handled here, so an enclosing form must not submit as well
+					event.preventDefault();
+					props.onSubmit(query);
+				}}
+				onKeyDownCapture={(event) => {
+					// a repeat keeps what the first press saw: by then react-aria has closed the list
+					if (event.key === 'Enter' && !event.repeat) {
+						hadHighlight.current = event.currentTarget.hasAttribute('aria-activedescendant');
 					}
 				}}
 				placeholder={props.placeholder}
