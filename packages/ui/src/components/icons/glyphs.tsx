@@ -53,6 +53,9 @@ import type { ComponentType } from 'react';
 
 type GlyphProps = { readonly className?: string };
 
+// Each export below is a call to this factory. The annotation tells bundlers an unused one can go,
+// so importing one glyph does not keep all of them.
+/* @__NO_SIDE_EFFECTS__ */
 function glyph(Icon: ComponentType<{ 'aria-hidden'?: boolean; className?: string; strokeWidth?: number }>) {
 	return function Glyph({ className }: GlyphProps) {
 		return <Icon aria-hidden className={className ?? 'size-4'} strokeWidth={1.8} />;

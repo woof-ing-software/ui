@@ -19,6 +19,16 @@ Shared design system for every woof.ing app: design tokens (light / dark / black
 
 Set the theme with `data-theme="light" | "dark" | "black"` on `<html>`, and the app accent with `data-accent="community" | "art-corner" | "blog" | "support" | "moderation"` (or by overriding `--accent`).
 
+The package ships one file per module and is side-effect free apart from its CSS, so a bundler keeps only the components you import. To load a heavy component on demand, import it in a module of your own and lazy-load that module. A dynamic `import('@woofing/ui')` of the package itself does not split reliably.
+
+```tsx
+// HistoryDialog.tsx
+import { DiffView, Modal } from '@woofing/ui';
+
+// elsewhere
+const HistoryDialog = lazy(() => import('./HistoryDialog.js'));
+```
+
 ## Development
 
 ```sh
