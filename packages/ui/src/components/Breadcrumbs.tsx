@@ -8,6 +8,7 @@ import {
 
 import { cx } from '../styles/cva.js';
 import { focusRing } from '../styles/focus-ring.js';
+import type { StyleWithVars } from '../styles/style-props.js';
 
 export type BreadcrumbsProps = {
 	/** Name of the navigation landmark. */
@@ -44,19 +45,21 @@ export type BreadcrumbProps = {
 	/** Omit on the last crumb to mark it as the current page. Anywhere else a crumb without `href` is plain text. */
 	readonly href?: string;
 	readonly rel?: string;
+	/** Applied to the list item. Scope a `--accent` here to give one crumb its own colour. */
+	readonly style?: StyleWithVars;
 	readonly target?: string;
 	/** `accent` picks the crumb out in the nearest scoped accent, e.g. a section with its own colour. */
 	readonly variant?: 'accent' | 'muted';
 };
 
-export function Breadcrumb({ children, className, href, rel, target, variant = 'muted' }: BreadcrumbProps) {
+export function Breadcrumb({ children, className, href, rel, style, target, variant = 'muted' }: BreadcrumbProps) {
 	// a step darker than accent-ink, which is under 4.5:1 at this size on the light theme
 	const tone =
 		variant === 'accent' &&
 		'font-semibold [color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]';
 
 	return (
-		<RACBreadcrumb className="flex items-center gap-1.75">
+		<RACBreadcrumb className="flex items-center gap-1.75" style={style}>
 			{({ isCurrent }) => {
 				if (!href && !isCurrent) {
 					return (
