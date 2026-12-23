@@ -40,6 +40,10 @@ const selectItemStyles = cva({
 });
 
 export type SelectProps<TItem extends object> = Omit<RACSelectProps<TItem>, 'children'> & {
+	/**
+	 * The options: `SelectItem`s, or a render function over `items`. The label, trigger and popover
+	 * are built in, so do not compose them here as with react-aria-components' own `Select`.
+	 */
 	readonly children: ((item: TItem) => ReactNode) | ReactNode;
 	readonly description?: ReactNode;
 	readonly items?: Iterable<TItem>;
