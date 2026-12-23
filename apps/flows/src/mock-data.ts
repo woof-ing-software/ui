@@ -251,7 +251,15 @@ export function rangerData(): AccountData {
 	const base = maraData();
 	return {
 		...base,
-		user: { ...base.user, username: 'ranger', displayName: 'Ranger', bio: 'woof.ing trust & safety.', isStaff: true },
+		user: {
+			...base.user,
+			username: 'ranger',
+			displayName: 'Ranger',
+			bio: 'woof.ing trust & safety.',
+			isStaff: true,
+			// renamed more than 30 days ago: the cooldown is over, the old name is still held
+			previousUsername: { name: 'ranger_k9', renamedAt: 'Jun 20, 2026', claimableAt: 'Sep 18, 2026' },
+		},
 		standing: 'good',
 		warnings: [],
 		emails: [{ id: 'e1', address: 'ranger@woof.ing', isPrimary: true, verified: true, meta: 'added Jan 2, 2026' }],
