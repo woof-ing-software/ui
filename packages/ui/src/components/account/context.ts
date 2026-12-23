@@ -73,7 +73,7 @@ export type PanelFlow =
 	| { readonly kind: 'logout' }
 	| { readonly kind: 'regenerate-codes' }
 	| { readonly kind: 'rename-meaning'; readonly name: string }
-	| { readonly kind: 'rename-saved'; readonly name: string }
+	| { readonly from: string; readonly kind: 'rename-saved'; readonly name: string }
 	| { readonly kind: 'revert-username' }
 	| { readonly kind: 'sign-out-everywhere' }
 	| {

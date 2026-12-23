@@ -223,6 +223,17 @@ const FALLBACK_CODES = [
 ];
 
 /**
+ * What the hold on the old name and the cooldown mean, right after a rename. `data` may still be
+ * the snapshot from before the rename, so dates are used only when they belong to this rename.
+ */
+function renameSavedBody(user: AccountData['user'], from: string) {
+	const held = user.previousUsername?.name === from ? user.previousUsername : undefined;
+	const hold = held ? `until ${held.claimableAt}` : 'for 90 days';
+	const next = held && user.renameUnlocksAt ? `from ${user.renameUnlocksAt}` : 'in 30 days';
+	return `@${from} stays yours ${hold}: you can go back to it, and nobody else can take it. You can rename again ${next}.`;
+}
+
+/**
  * The account app-in-an-app: sidebar + content pane. Accent-agnostic — it inherits
  * whatever --accent the host scope sets. Render it inside your own overlay. Below `md`
  * it becomes a full-height drill-in: the sidebar is the root list, pages push over it
@@ -599,7 +610,7 @@ function PanelFlows(props: {
 					onContinue={() =>
 						stepUp(renameReason, renameSubject, () => {
 							handlers.act({ type: 'rename', name: flow.name });
-							props.setFlow({ kind: 'rename-saved', name: flow.name });
+							props.setFlow({ kind: 'rename-saved', name: flow.name, from: data.user.username });
 						})
 					}
 				/>
@@ -609,7 +620,7 @@ function PanelFlows(props: {
 		case 'rename-saved':
 			return (
 				<SuccessDialog
-					body={`You can revert this rename until ${data.user.previousUsername?.claimableAt ?? 'the 90-day window ends'}.`}
+					body={renameSavedBody(data.user, flow.from)}
 					isOpen
 					onDone={close}
 					title={`You’re @${flow.name} now`}
@@ -638,7 +649,7 @@ function PanelFlows(props: {
 						<>
 							You’ll be <b className="text-text font-semibold">@{previous.name}</b> again right away, and{' '}
 							<b className="text-text font-semibold">@{data.user.username}</b> is released immediately — anyone can
-							claim it. Reverting doesn’t reset your 90-day window.
+							claim it. Reverting doesn’t change when you can next rename.
 						</>
 					}
 					confirmLabel={`Go back to @${previous.name}`}

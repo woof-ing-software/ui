@@ -20,3 +20,7 @@ First published version. Tokens and themes (`tokens.css`, `theme.css`), the prim
 shell, the auth and account screens, and the components added for the blog: `Prose`, `Card` and
 `CardLink`, `TagChip`, `Breadcrumbs`, `Footer`, `Pagination` and `LoadMore`, `TableOfContents`,
 `SearchCombobox`, `DiffView`.
+
+Account panel: one rename every 30 days, with the old name held for 90. `user.renameUnlocksAt` locks
+the rename button and `user.previousUsername` shows the held name; a host sends each one only while
+it applies.

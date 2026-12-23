@@ -196,8 +196,18 @@ export type AccountData = {
 		readonly birthdayVisibility: BirthdayVisibility;
 		readonly displayName: string;
 		readonly isStaff?: boolean;
-		/** Set during the 90-day revert window after a rename. */
+		/**
+		 * The name the next revert goes back to: the most recently released name that is still held for
+		 * the account. Nobody else can take it until `claimableAt`, 90 days after it was released. Older
+		 * names can be held at the same time; the panel shows only this one.
+		 */
 		readonly previousUsername?: { readonly claimableAt: string; readonly name: string; readonly renamedAt: string };
+		/**
+		 * Day the next rename is allowed, formatted for display. Its presence alone locks the rename
+		 * button: the panel never compares it with today, so send it only while the 30-day cooldown is
+		 * running and leave it out once a rename is allowed. Give a day on which a rename works from the
+		 * start. Independent of `previousUsername`: either can be set without the other.
+		 */
 		readonly renameUnlocksAt?: string;
 		readonly username: string;
 	};
