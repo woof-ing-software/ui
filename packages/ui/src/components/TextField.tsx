@@ -5,13 +5,36 @@ import type { TextFieldProps as RACTextFieldProps, ValidationResult } from 'reac
 import { cx } from '../styles/cva.js';
 import { Description, FieldError, Input, Label } from './Field.js';
 
-export type TextFieldProps = RACTextFieldProps & {
+export type TextFieldProps = Omit<RACTextFieldProps, 'children'> & {
+	/**
+	 * Not accepted. Unlike react-aria-components' own `TextField`, this one renders its label, input
+	 * and error itself, from the props below. Composed `<Label>`, `<Input>` or `<FieldError>` children
+	 * would never render, so passing any is a type error.
+	 */
+	children?: never;
 	description?: ReactNode;
+	/**
+	 * Replaces the validation message. Shown only while the field is invalid: for an error that comes
+	 * from a server, set `isInvalid` as well.
+	 */
 	errorMessage?: string | ((validation: ValidationResult) => string);
 	label?: ReactNode;
 	placeholder?: string;
 };
 
+/**
+ * A labelled text input, driven by props: `label`, `description`, `placeholder`, `errorMessage`.
+ * It takes no children. Props for the input itself (`type`, `autoComplete`, `inputMode`, `name`)
+ * go on the field too.
+ *
+ * ```tsx
+ * <TextField label="Email" placeholder="you@example.com" type="email" isRequired />
+ * <TextField label="Code" autoComplete="one-time-code" isInvalid={Boolean(error)} errorMessage={error} />
+ * ```
+ *
+ * For a different anatomy, compose react-aria-components' `TextField` with this library's `Label`,
+ * `Input`, `Description` and `FieldError`.
+ */
 export function TextField({ label, description, errorMessage, placeholder, ...props }: TextFieldProps) {
 	return (
 		<RACTextField

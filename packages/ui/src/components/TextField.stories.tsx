@@ -1,7 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { TextField as RACTextField } from 'react-aria-components';
 
 import { Button } from './Button.js';
+import { Description, FieldError, Input, Label } from './Field.js';
 import { TextField } from './TextField.js';
+import type { TextFieldProps } from './TextField.js';
+
+// Children must stay a type error: this line stops compiling if `TextField` accepts them again.
+// @ts-expect-error TextField takes props, not composed children
+void ({ children: 'Email' } satisfies TextFieldProps);
 
 const meta = {
 	title: 'Components/TextField',
@@ -43,4 +50,42 @@ export const Disabled: Story = {
 		defaultValue: 'riza@woof.ing',
 		label: 'Email',
 	},
+};
+
+/** Props for the input itself go on the field: `type`, `autoComplete`, `inputMode`, `name`. */
+export const InputProps: Story = {
+	args: {
+		autoComplete: 'one-time-code',
+		inputMode: 'numeric',
+		label: 'Authenticator code',
+		placeholder: '123456',
+	},
+};
+
+/** `errorMessage` shows only while the field is invalid, so a server error needs `isInvalid` too. */
+export const ServerError: Story = {
+	args: {
+		defaultValue: 'ABCD2345',
+		errorMessage: 'That code has expired. Request a new one.',
+		isInvalid: true,
+		label: 'Sign-in code',
+		placeholder: 'ABCD2345',
+	},
+};
+
+/**
+ * `TextField` takes no children. For an anatomy it does not cover, compose react-aria-components'
+ * own `TextField` with this library's parts.
+ */
+export const CustomAnatomy: Story = {
+	render: () => (
+		<RACTextField className="flex flex-col gap-1.5" isInvalid>
+			<div className="flex items-baseline justify-between">
+				<Label>Username</Label>
+				<Description>2–32 characters</Description>
+			</div>
+			<Input placeholder="yourname" />
+			<FieldError>That name is taken.</FieldError>
+		</RACTextField>
+	),
 };
