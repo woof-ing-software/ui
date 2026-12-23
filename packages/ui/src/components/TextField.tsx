@@ -9,13 +9,15 @@ export type TextFieldProps = Omit<RACTextFieldProps, 'children'> & {
 	/**
 	 * Not accepted. Unlike react-aria-components' own `TextField`, this one renders its label, input
 	 * and error itself, from the props below. Composed `<Label>`, `<Input>` or `<FieldError>` children
-	 * would never render, so passing any is a type error.
+	 * would never render, so passing any in JSX is a type error.
 	 */
 	children?: never;
 	description?: ReactNode;
 	/**
-	 * Replaces the validation message. Shown only while the field is invalid: for an error that comes
-	 * from a server, set `isInvalid` as well.
+	 * Replaces the validation message. Shown only while the field is invalid. For an error that comes
+	 * from a server, pass `isInvalid` only while that error stands (`error ? true : undefined`: a
+	 * `false` hides the field's own validation) and clear the error when the value changes. Or give
+	 * the field a `name` and use react-aria-components' `<Form validationErrors>`.
 	 */
 	errorMessage?: string | ((validation: ValidationResult) => string);
 	label?: ReactNode;
@@ -29,7 +31,7 @@ export type TextFieldProps = Omit<RACTextFieldProps, 'children'> & {
  *
  * ```tsx
  * <TextField label="Email" placeholder="you@example.com" type="email" isRequired />
- * <TextField label="Code" autoComplete="one-time-code" isInvalid={Boolean(error)} errorMessage={error} />
+ * <TextField label="Code" autoComplete="one-time-code" isInvalid={error ? true : undefined} errorMessage={error} />
  * ```
  *
  * For a different anatomy, compose react-aria-components' `TextField` with this library's `Label`,

@@ -6,9 +6,11 @@ import { Description, FieldError, Input, Label } from './Field.js';
 import { TextField } from './TextField.js';
 import type { TextFieldProps } from './TextField.js';
 
-// Children must stay a type error: this line stops compiling if `TextField` accepts them again.
-// @ts-expect-error TextField takes props, not composed children
-void ({ children: 'Email' } satisfies TextFieldProps);
+// Children must stay a type error: this stops compiling if `TextField` accepts them again.
+void ({
+	// @ts-expect-error TextField takes props, not composed children
+	children: 'Email',
+} satisfies TextFieldProps);
 
 const meta = {
 	title: 'Components/TextField',
@@ -58,14 +60,18 @@ export const InputProps: Story = {
 		autoComplete: 'one-time-code',
 		inputMode: 'numeric',
 		label: 'Authenticator code',
+		name: 'code',
 		placeholder: '123456',
 	},
 };
 
-/** `errorMessage` shows only while the field is invalid, so a server error needs `isInvalid` too. */
+/**
+ * `errorMessage` shows only while the field is invalid. For a server error pass `isInvalid` while
+ * the error stands, and clear the error when the value changes.
+ */
 export const ServerError: Story = {
 	args: {
-		defaultValue: 'ABCD2345',
+		defaultValue: 'WXYZ6789',
 		errorMessage: 'That code has expired. Request a new one.',
 		isInvalid: true,
 		label: 'Sign-in code',
@@ -78,6 +84,7 @@ export const ServerError: Story = {
  * own `TextField` with this library's parts.
  */
 export const CustomAnatomy: Story = {
+	parameters: { controls: { disable: true } },
 	render: () => (
 		<RACTextField className="flex flex-col gap-1.5" isInvalid>
 			<div className="flex items-baseline justify-between">
