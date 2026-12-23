@@ -222,15 +222,15 @@ const FALLBACK_CODES = [
 	'q3ns-7z1d',
 ];
 
-/** What the old name's hold and the cooldown mean, right after a rename. */
-function renameSavedBody(user: AccountData['user']) {
-	const hold = user.previousUsername
-		? `@${user.previousUsername.name} stays yours until ${user.previousUsername.claimableAt}: you can go back to it, and nobody else can take it.`
-		: 'Your old name stays yours for 90 days: you can go back to it, and nobody else can take it.';
-	const next = user.renameUnlocksAt
-		? `You can rename again from ${user.renameUnlocksAt}.`
-		: 'You can rename again in 30 days.';
-	return `${hold} ${next}`;
+/**
+ * What the hold on the old name and the cooldown mean, right after a rename. `data` may still be
+ * the snapshot from before the rename, so dates are used only when they belong to this rename.
+ */
+function renameSavedBody(user: AccountData['user'], from: string) {
+	const held = user.previousUsername?.name === from ? user.previousUsername : undefined;
+	const hold = held ? `until ${held.claimableAt}` : 'for 90 days';
+	const next = held && user.renameUnlocksAt ? `from ${user.renameUnlocksAt}` : 'in 30 days';
+	return `@${from} stays yours ${hold}: you can go back to it, and nobody else can take it. You can rename again ${next}.`;
 }
 
 /**
@@ -608,7 +608,7 @@ function PanelFlows(props: {
 					onContinue={() =>
 						stepUp(renameReason, renameSubject, () => {
 							handlers.act({ type: 'rename', name: flow.name });
-							props.setFlow({ kind: 'rename-saved', name: flow.name });
+							props.setFlow({ kind: 'rename-saved', name: flow.name, from: data.user.username });
 						})
 					}
 				/>
@@ -617,7 +617,12 @@ function PanelFlows(props: {
 
 		case 'rename-saved':
 			return (
-				<SuccessDialog body={renameSavedBody(data.user)} isOpen onDone={close} title={`You’re @${flow.name} now`} />
+				<SuccessDialog
+					body={renameSavedBody(data.user, flow.from)}
+					isOpen
+					onDone={close}
+					title={`You’re @${flow.name} now`}
+				/>
 			);
 
 		case 'revert-username': {

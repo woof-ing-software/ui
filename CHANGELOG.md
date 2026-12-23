@@ -11,6 +11,6 @@ shell, the auth and account screens, and the components added for the blog: `Pro
 `CardLink`, `TagChip`, `Breadcrumbs`, `Footer`, `Pagination` and `LoadMore`, `TableOfContents`,
 `SearchCombobox`, `DiffView`.
 
-Account panel: one rename every 30 days, with the old name held for 90. The rename button is locked
-by `user.renameUnlocksAt` alone, no longer by the presence of `user.previousUsername`, so a host has
-to supply that date while the cooldown runs.
+Account panel: one rename every 30 days, with the old name held for 90. `user.renameUnlocksAt` locks
+the rename button and `user.previousUsername` shows the held name; a host sends each one only while
+it applies.

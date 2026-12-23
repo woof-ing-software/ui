@@ -258,7 +258,7 @@ export function rangerData(): AccountData {
 			bio: 'woof.ing trust & safety.',
 			isStaff: true,
 			// renamed more than 30 days ago: the cooldown is over, the old name is still held
-			previousUsername: { name: 'ranger_k9', renamedAt: 'Oct 20, 2026', claimableAt: 'Jan 18, 2027' },
+			previousUsername: { name: 'ranger_k9', renamedAt: 'Jun 20, 2026', claimableAt: 'Sep 18, 2026' },
 		},
 		standing: 'good',
 		warnings: [],
