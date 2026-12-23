@@ -26,7 +26,8 @@ export function IdentityPage() {
 	const panel = useAccountPanel();
 	const { data } = panel;
 	const { user } = data;
-	const inRevertWindow = Boolean(user.previousUsername);
+	// two separate clocks: the rename cooldown (30 days) and the hold on the old name (90 days)
+	const { previousUsername, renameUnlocksAt } = user;
 
 	return (
 		<div className="grid max-w-[600px] gap-4">
@@ -41,41 +42,48 @@ export function IdentityPage() {
 						</div>
 						<RACButton
 							className="border-danger/40 text-danger shrink-0 cursor-pointer rounded-full border bg-transparent px-3.75 py-2 text-[12.5px] font-bold hover:bg-danger/8 disabled:cursor-default disabled:opacity-50"
-							isDisabled={inRevertWindow}
+							isDisabled={Boolean(renameUnlocksAt)}
 							onPress={() => panel.openFlow({ kind: 'change-username' })}
 						>
 							<span className="max-sm:hidden">Change username…</span>
 							<span className="sm:hidden">Change…</span>
 						</RACButton>
 					</div>
-					{inRevertWindow && user.previousUsername ? (
+					<p className="text-muted mt-1.5 px-0.5 text-[11.5px]">
+						{renameUnlocksAt ? (
+							<>
+								You can change it again from <b className="text-text font-semibold">{renameUnlocksAt}</b>. One rename
+								every 30 days.
+							</>
+						) : (
+							<>
+								<span className="max-sm:hidden">
+									One rename every 30 days. Changing it asks for your new name, a confirmation of what a rename means,
+									then a 2FA check.
+								</span>
+								<span className="sm:hidden">One rename every 30 days.</span>
+							</>
+						)}
+					</p>
+					{previousUsername ? (
 						<div className="border-line bg-surface mt-2.5 flex items-center gap-2.75 rounded-xl border px-3.5 py-3 max-sm:flex-wrap">
 							<span className="bg-bg border-line text-muted grid size-8 shrink-0 place-items-center rounded-full border">
 								<UndoIcon className="size-[15px]" />
 							</span>
 							<div className="min-w-0 flex-1">
 								<b className="block text-[13px] font-semibold">
-									You can revert your rename until {user.previousUsername.claimableAt}
+									@{previousUsername.name} stays yours until {previousUsername.claimableAt}
 								</b>
 								<span className="text-muted text-[11.5px]">
-									@{user.previousUsername.name} is locked and redirects here. You can take it back until{' '}
-									<b className="text-text font-semibold">{user.previousUsername.claimableAt}</b> — after that it’s up
-									for grabs, and your next rename unlocks.
+									It is locked and redirects here. You can go back to it, and nobody else can take it. After{' '}
+									<b className="text-text font-semibold">{previousUsername.claimableAt}</b> it’s up for grabs.
 								</span>
 							</div>
 							<Button onPress={() => panel.openFlow({ kind: 'revert-username' })} size="sm" variant="secondary">
-								Go back to @{user.previousUsername.name}…
+								Go back to @{previousUsername.name}…
 							</Button>
 						</div>
-					) : (
-						<p className="text-muted mt-1.5 px-0.5 text-[11.5px]">
-							<span className="max-sm:hidden">
-								One rename every 90 days. Changing it asks for your new name, a confirmation of what a rename means,
-								then a 2FA check.
-							</span>
-							<span className="sm:hidden">One rename every 90 days.</span>
-						</p>
-					)}
+					) : null}
 				</div>
 
 				<div>

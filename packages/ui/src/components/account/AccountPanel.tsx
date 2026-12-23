@@ -222,6 +222,17 @@ const FALLBACK_CODES = [
 	'q3ns-7z1d',
 ];
 
+/** What the old name's hold and the cooldown mean, right after a rename. */
+function renameSavedBody(user: AccountData['user']) {
+	const hold = user.previousUsername
+		? `@${user.previousUsername.name} stays yours until ${user.previousUsername.claimableAt}: you can go back to it, and nobody else can take it.`
+		: 'Your old name stays yours for 90 days: you can go back to it, and nobody else can take it.';
+	const next = user.renameUnlocksAt
+		? `You can rename again from ${user.renameUnlocksAt}.`
+		: 'You can rename again in 30 days.';
+	return `${hold} ${next}`;
+}
+
 /**
  * The account app-in-an-app: sidebar + content pane. Accent-agnostic — it inherits
  * whatever --accent the host scope sets. Render it inside your own overlay. Below `md`
@@ -606,12 +617,7 @@ function PanelFlows(props: {
 
 		case 'rename-saved':
 			return (
-				<SuccessDialog
-					body={`You can revert this rename until ${data.user.previousUsername?.claimableAt ?? 'the 90-day window ends'}.`}
-					isOpen
-					onDone={close}
-					title={`You’re @${flow.name} now`}
-				/>
+				<SuccessDialog body={renameSavedBody(data.user)} isOpen onDone={close} title={`You’re @${flow.name} now`} />
 			);
 
 		case 'revert-username': {
@@ -636,7 +642,7 @@ function PanelFlows(props: {
 						<>
 							You’ll be <b className="text-text font-semibold">@{previous.name}</b> again right away, and{' '}
 							<b className="text-text font-semibold">@{data.user.username}</b> is released immediately — anyone can
-							claim it. Reverting doesn’t reset your 90-day window.
+							claim it. Reverting doesn’t change when you can next rename.
 						</>
 					}
 					confirmLabel={`Go back to @${previous.name}`}
