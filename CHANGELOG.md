@@ -12,7 +12,8 @@ shell, the auth and account screens, and the components added for the blog: `Pro
 `SearchCombobox`, `DiffView`.
 
 Account panel: `user.renameUnlocksAt` locks the rename button and `user.previousUsername` shows the
-reserved old name; a host sends each one only while it applies.
+reserved old name. A host sends each one only while it applies, and has to send `renameUnlocksAt`
+for as long as a rename is not allowed, or the button stays enabled.
 
 `TextField` is driven by props (`label`, `description`, `placeholder`, `errorMessage`) and takes no
 children: composed `<Label>`, `<Input>` or `<FieldError>` children are a type error.
