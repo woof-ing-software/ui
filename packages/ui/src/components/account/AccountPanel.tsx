@@ -223,14 +223,12 @@ const FALLBACK_CODES = [
 ];
 
 /**
- * What the hold on the old name and the cooldown mean, right after a rename. `data` may still be
- * the snapshot from before the rename, so dates are used only when they belong to this rename.
+ * Body of the dialog shown right after a rename. `data` may still be the snapshot from before the
+ * rename, so the date is used only when the reserved name is the one just left.
  */
 function renameSavedBody(user: AccountData['user'], from: string) {
-	const held = user.previousUsername?.name === from ? user.previousUsername : undefined;
-	const hold = held ? `until ${held.claimableAt}` : 'for 90 days';
-	const next = held && user.renameUnlocksAt ? `from ${user.renameUnlocksAt}` : 'in 30 days';
-	return `@${from} stays yours ${hold}: you can go back to it, and nobody else can take it. You can rename again ${next}.`;
+	const reserved = user.previousUsername?.name === from ? user.previousUsername : undefined;
+	return `You can revert this rename until ${reserved?.claimableAt ?? 'the 90-day window ends'}.`;
 }
 
 /**
@@ -649,7 +647,7 @@ function PanelFlows(props: {
 						<>
 							You’ll be <b className="text-text font-semibold">@{previous.name}</b> again right away, and{' '}
 							<b className="text-text font-semibold">@{data.user.username}</b> is released immediately — anyone can
-							claim it. Reverting doesn’t change when you can next rename.
+							claim it. Reverting doesn’t reset your 90-day window.
 						</>
 					}
 					confirmLabel={`Go back to @${previous.name}`}

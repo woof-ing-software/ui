@@ -26,7 +26,7 @@ export function IdentityPage() {
 	const panel = useAccountPanel();
 	const { data } = panel;
 	const { user } = data;
-	// two separate clocks: the rename cooldown (30 days) and the hold on the old name (90 days)
+	// two dates from the data: when the next rename is allowed, and until when the old name is reserved
 	const { previousUsername, renameUnlocksAt } = user;
 	const renameNoteId = useId();
 
@@ -55,15 +55,15 @@ export function IdentityPage() {
 						{renameUnlocksAt ? (
 							<>
 								You can change it again from <b className="text-text font-semibold">{renameUnlocksAt}</b>. One rename
-								every 30 days.
+								every 90 days.
 							</>
 						) : (
 							<>
 								<span className="max-sm:hidden">
-									One rename every 30 days. Changing it asks for your new name, a confirmation of what a rename means,
+									One rename every 90 days. Changing it asks for your new name, a confirmation of what a rename means,
 									then a 2FA check.
 								</span>
-								<span className="sm:hidden">One rename every 30 days.</span>
+								<span className="sm:hidden">One rename every 90 days.</span>
 							</>
 						)}
 					</p>
@@ -74,11 +74,12 @@ export function IdentityPage() {
 							</span>
 							<div className="min-w-0 flex-1 [overflow-wrap:anywhere] max-sm:basis-44">
 								<b className="block text-[13px] font-semibold">
-									@{previousUsername.name} stays yours until {previousUsername.claimableAt}
+									You can revert your rename until {previousUsername.claimableAt}
 								</b>
 								<span className="text-muted text-[11.5px]">
-									It is locked and redirects here. You can go back to it, and nobody else can take it. After{' '}
-									<b className="text-text font-semibold">{previousUsername.claimableAt}</b> it’s up for grabs.
+									@{previousUsername.name} is locked and redirects here. You can take it back until{' '}
+									<b className="text-text font-semibold">{previousUsername.claimableAt}</b> — after that it’s up for
+									grabs.
 								</span>
 							</div>
 							<Button

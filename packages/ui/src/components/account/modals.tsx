@@ -368,7 +368,7 @@ export function ChangeUsernameDialog(props: {
 		<Modal isOpen={isOpen} onOpenChange={(open) => !open && props.onCancel()} size="sm">
 			<ModalHeading>Change your username</ModalHeading>
 			<p className="text-muted mt-1 mb-3.5 text-[12.5px]">
-				You’re <b className="text-text font-semibold">@{currentUsername}</b> today. One rename every 30 days — make it
+				You’re <b className="text-text font-semibold">@{currentUsername}</b> today. One rename every 90 days — make it
 				count.
 			</p>
 			<InputBox aria-label="New username" autoFocus onChange={setName} prefix="@" tone="active" value={name} />
@@ -407,7 +407,7 @@ export function RenameMeaningDialog(props: {
 			icon: <ClockIcon className="text-muted size-3.5" />,
 			text: (
 				<>
-					You can only change your username <b className="font-bold">once every 30 days</b>.
+					You can only change your username <b className="font-bold">once every 90 days</b>.
 				</>
 			),
 		},
@@ -415,8 +415,7 @@ export function RenameMeaningDialog(props: {
 			icon: <UndoIcon className="text-muted size-3.5" />,
 			text: (
 				<>
-					<b className="font-bold">@{currentUsername} stays yours for 90 days</b>: you can go back to it, and nobody
-					else can take it.
+					You can <b className="font-bold">go back to @{currentUsername} any time</b> during those 90 days.
 				</>
 			),
 		},

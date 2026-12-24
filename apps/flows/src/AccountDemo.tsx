@@ -165,8 +165,7 @@ function reduce(data: AccountData, action: AccountAction): AccountData {
 					...data.user,
 					username: action.name,
 					previousUsername: { name: data.user.username, renamedAt: 'Aug 8, 2026', claimableAt: 'Nov 6, 2026' },
-					// 30 days after the rename; the old name is held for 90
-					renameUnlocksAt: 'Sep 7, 2026',
+					renameUnlocksAt: 'Nov 6, 2026',
 				},
 			};
 		case 'revert-username': {

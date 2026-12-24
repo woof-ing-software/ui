@@ -21,9 +21,9 @@ shell, the auth and account screens, and the components added for the blog: `Pro
 `CardLink`, `TagChip`, `Breadcrumbs`, `Footer`, `Pagination` and `LoadMore`, `TableOfContents`,
 `SearchCombobox`, `DiffView`.
 
-Account panel: one rename every 30 days, with the old name held for 90. `user.renameUnlocksAt` locks
-the rename button and `user.previousUsername` shows the held name; a host sends each one only while
-it applies.
+Account panel: `user.renameUnlocksAt` locks the rename button and `user.previousUsername` shows the
+reserved old name. A host sends each one only while it applies, and has to send `renameUnlocksAt`
+for as long as a rename is not allowed, or the button stays enabled.
 
 `TextField` is driven by props (`label`, `description`, `placeholder`, `errorMessage`) and takes no
 children: composed `<Label>`, `<Input>` or `<FieldError>` children are a type error.
