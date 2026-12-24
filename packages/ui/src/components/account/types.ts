@@ -197,16 +197,17 @@ export type AccountData = {
 		readonly displayName: string;
 		readonly isStaff?: boolean;
 		/**
-		 * The name the next revert goes back to: the most recently released name that is still held for
-		 * the account. Nobody else can take it until `claimableAt`, 90 days after it was released. Older
-		 * names can be held at the same time; the panel shows only this one.
+		 * The one old username reserved for the account: the name it most recently renamed away from.
+		 * Nobody else can take it, and the account can go back to it, until `claimableAt`. Leave it out
+		 * once the account has gone back or the reservation has ended.
 		 */
 		readonly previousUsername?: { readonly claimableAt: string; readonly name: string; readonly renamedAt: string };
 		/**
 		 * Day the next rename is allowed, formatted for display. Its presence alone locks the rename
-		 * button: the panel never compares it with today, so send it only while the 30-day cooldown is
-		 * running and leave it out once a rename is allowed. Give a day on which a rename works from the
-		 * start. Independent of `previousUsername`: either can be set without the other.
+		 * button: the panel never compares it with today, so send it only while a rename is not allowed
+		 * and leave it out once one is. Give a day on which a rename works from the start. A separate
+		 * date from `previousUsername.claimableAt`: going back to the old name ends the reservation but
+		 * not this wait.
 		 */
 		readonly renameUnlocksAt?: string;
 		readonly username: string;
