@@ -19,7 +19,7 @@
 		"oxlint": "^1.76.0",
 		"oxlint-tsgolint": "^7.0.2001",
 		"turbo": "^2.10.8",
-		"typescript": "^5.9.3"
+		"typescript": "^6.0.3"
 	},
 	"engines": {
 		"node": ">=24"
