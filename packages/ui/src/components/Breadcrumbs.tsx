@@ -53,10 +53,7 @@ export type BreadcrumbProps = {
 };
 
 export function Breadcrumb({ children, className, href, rel, style, target, variant = 'muted' }: BreadcrumbProps) {
-	// a step darker than accent-ink, which is under 4.5:1 at this size on the light theme
-	const tone =
-		variant === 'accent' &&
-		'font-semibold [color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]';
+	const tone = variant === 'accent' && 'font-semibold text-accent-text';
 
 	return (
 		<RACBreadcrumb className="flex items-center gap-1.75" style={style}>

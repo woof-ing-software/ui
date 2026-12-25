@@ -1,6 +1,20 @@
 import type { StyleWithVars } from './style-props.js';
 
-const TOKENS = ['--accent', '--ink-mix', '--bg', '--surface', '--surface-2', '--line', '--text', '--muted'] as const;
+const TOKENS = [
+	'--accent',
+	'--ink-mix',
+	'--accent-text-mix',
+	'--focus-mix',
+	'--accent-solid-base',
+	'--bg',
+	'--surface',
+	'--surface-2',
+	'--line',
+	'--text',
+	'--muted',
+	'--danger',
+	'--success',
+] as const;
 
 /**
  * Reads the theme and accent tokens in effect at an element, as inline custom properties.

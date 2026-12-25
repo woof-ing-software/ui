@@ -25,10 +25,10 @@ export function AboutPage() {
 		<div className="grid max-w-[600px] gap-4">
 			<SettingsCard>
 				<div className="mb-3 flex items-center gap-3.25">
-					<PawIcon className="text-accent-ink size-8.5 shrink-0" />
+					<PawIcon className="text-accent-text size-8.5 shrink-0" />
 					<div className="min-w-0 flex-1">
 						<b className="font-rounded block text-[14.5px] font-extrabold">
-							woof<b className="text-accent-ink">.ing</b>
+							woof<b className="text-accent-text">.ing</b>
 						</b>
 						<span className="text-muted text-xs">
 							{about.hostApp} · connected as @{panel.data.user.username}
@@ -58,7 +58,7 @@ export function AboutPage() {
 			<SettingsCard>
 				<div className="mb-1 flex items-baseline justify-between gap-3">
 					<h4 className="m-0 text-[13.5px] font-bold">What’s new</h4>
-					<a className="text-accent-ink text-xs font-semibold no-underline" href="https://woof.ing/blog/changelog">
+					<a className="text-accent-text text-xs font-semibold no-underline" href="https://woof.ing/blog/changelog">
 						Full changelog
 					</a>
 				</div>
@@ -74,7 +74,7 @@ export function AboutPage() {
 						<div className="mb-0.75 flex items-center gap-2">
 							<b className="text-[13px] font-bold">{entry.version}</b>
 							{entry.isCurrent ? (
-								<span className="text-accent-ink bg-accent/14 rounded-full px-1.75 py-0.5 text-[10px] font-extrabold tracking-wide">
+								<span className="text-accent-text bg-accent/14 rounded-full px-1.75 py-0.5 text-[10px] font-extrabold tracking-wide">
 									CURRENT
 								</span>
 							) : null}

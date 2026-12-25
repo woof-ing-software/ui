@@ -18,21 +18,20 @@ const selectTriggerStyles = cva({
 	base: [
 		'bg-bg text-text border-line flex w-full cursor-pointer items-center justify-between gap-2 rounded-[9px] border px-2.5 py-2 text-left font-sans text-[13px] transition-colors',
 		'hover:border-accent/40',
-		'outline-accent focus-visible:outline-2 -outline-offset-1 outline-0',
+		'outline-focus focus-visible:outline-2 -outline-offset-1 outline-0',
 		focusRingFallback,
 		'disabled:cursor-default disabled:opacity-45',
 	],
 });
 
-// Row ink is closer to --text than accent-ink, which is under 4.5:1 on the highlight tint in the light theme.
 const selectItemStyles = cva({
 	base: [
 		'text-text flex cursor-pointer items-center justify-between gap-2.5 rounded-[7px] px-2.5 py-1.5 font-sans text-[13px] outline-0 transition-colors',
 		// unlike MenuItem, ListBoxItem doesn't move focus on hover — style hover explicitly
 		// `focus:` is the plugin's variant for data-focused, the keyboard highlight (`focused:` is not a variant)
-		'hover:bg-accent/15 hover:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]',
-		'focus:bg-accent/15 focus:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]',
-		'selected:bg-surface-2 selected:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))] selected:font-bold',
+		'hover:bg-accent/15 hover:text-accent-text',
+		'focus:bg-accent/15 focus:text-accent-text',
+		'selected:bg-surface-2 selected:text-accent-text selected:font-bold',
 		// hover/keyboard highlight wins over the selected tint
 		'selected:hover:bg-accent/15 selected:focus:bg-accent/15',
 		'disabled:cursor-default disabled:opacity-45',

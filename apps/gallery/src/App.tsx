@@ -146,7 +146,7 @@ export function App() {
 			<div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-7 sm:gap-8 sm:px-6 sm:py-10">
 				<header className="flex flex-wrap items-center justify-between gap-4">
 					<h1 className="font-rounded text-xl font-extrabold tracking-tight">
-						woof<b className="text-accent-ink">.ing</b> UI
+						woof<b className="text-accent-text">.ing</b> UI
 					</h1>
 					<div className="flex min-w-0 max-w-full flex-wrap gap-5">
 						<Segmented
@@ -265,8 +265,8 @@ export function App() {
 					</div>
 					<div className="mt-4 flex flex-col gap-1">
 						{APPS.map((app) => (
-							<p className="text-accent-ink text-sm font-bold" data-accent={app} key={app}>
-								{app} — accent-ink stays readable on every theme
+							<p className="text-accent-text text-sm font-bold" data-accent={app} key={app}>
+								{app} — accent-text stays readable on every theme
 							</p>
 						))}
 					</div>

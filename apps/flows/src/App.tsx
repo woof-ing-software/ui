@@ -143,7 +143,7 @@ function ScenarioGroup(props: {
 			<div className="grid gap-1">
 				{options.map(([id, text]) => (
 					<label
-						className={`flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] ${value === id ? 'bg-accent/14 text-accent-ink font-semibold' : 'text-text hover:bg-text/5'}`}
+						className={`flex cursor-pointer items-center gap-2 rounded-lg px-2 py-1.5 text-[12.5px] ${value === id ? 'bg-accent/14 text-accent-text font-semibold' : 'text-text hover:bg-text/5'}`}
 						key={id}
 					>
 						<input
