@@ -1,12 +1,30 @@
+import { createRequire } from 'node:module';
+import { dirname } from 'node:path';
+
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
+
+import { dtsCompiler } from '../../.pnpmfile.cjs';
+
+// The declaration bundler looks for a compiler in the workspace, which is TypeScript 7 and lacks
+// the API it needs. Point it at the 6.x copy that .pnpmfile.cjs gives the plugin.
+const fromPlugin = createRequire(createRequire(import.meta.url).resolve('vite-plugin-dts'));
+const fromGenerator = createRequire(fromPlugin.resolve('unplugin-dts'));
+const compilerFolder = dirname(fromPlugin.resolve('typescript/package.json'));
+
+for (const from of [fromPlugin, fromGenerator]) {
+	const { version } = from('typescript/package.json') as { version: string };
+	if (version !== dtsCompiler) {
+		throw new Error(`.pnpmfile.cjs pins TypeScript ${dtsCompiler} for vite-plugin-dts, but ${version} is installed`);
+	}
+}
 
 export default defineConfig({
 	plugins: [
 		dts({
 			include: ['src'],
 			exclude: ['src/**/*.stories.tsx'],
-			bundleTypes: true,
+			bundleTypes: { invokeOptions: { typescriptCompilerFolder: compilerFolder } },
 		}),
 	],
 	build: {
