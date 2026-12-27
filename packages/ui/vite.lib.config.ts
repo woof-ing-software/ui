@@ -6,8 +6,8 @@ import dts from 'vite-plugin-dts';
 
 import { dtsCompiler } from '../../.pnpmfile.cjs';
 
-// The declaration bundler looks for a compiler in the workspace, which is TypeScript 7 and has no
-// JavaScript API. Point it at the 6.x copy that .pnpmfile.cjs gives the plugin.
+// The declaration bundler looks for a compiler in the workspace, which is TypeScript 7 and lacks
+// the API it needs. Point it at the 6.x copy that .pnpmfile.cjs gives the plugin.
 const fromPlugin = createRequire(createRequire(import.meta.url).resolve('vite-plugin-dts'));
 const fromGenerator = createRequire(fromPlugin.resolve('unplugin-dts'));
 const compilerFolder = dirname(fromPlugin.resolve('typescript/package.json'));
