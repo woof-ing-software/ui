@@ -7,10 +7,10 @@ import { TextField } from './TextField.js';
 import type { TextFieldProps } from './TextField.js';
 
 // Children must stay a type error: this stops compiling if `TextField` accepts them again.
-void ({
+({
 	// @ts-expect-error TextField takes props, not composed children
 	children: 'Email',
-} satisfies TextFieldProps);
+}) satisfies TextFieldProps;
 
 const meta = {
 	title: 'Components/TextField',
