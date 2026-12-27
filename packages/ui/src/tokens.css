@@ -5,8 +5,13 @@
  *
  * Themes switch via data-theme on <html> (or any container): dark (default) / light / black.
  * Apps pick their accent via data-accent, or by setting --accent on any scope.
- * Knobs (--ink-mix, --nav-tint, --pill-mix, --pill-base) stay plain numbers/colors so scoped
- * --accent overrides keep working; anything derived from --accent must be computed at the use site.
+ * Knobs (--ink-mix, --accent-text-mix, --focus-mix, --accent-solid-base, --nav-tint, --pill-mix,
+ * --pill-base) stay plain numbers/colors so scoped --accent overrides keep working; anything derived
+ * from --accent must be computed at the use site.
+ *
+ * Contrast: the mix knobs are set so every app accent holds WCAG AA on the backgrounds it meets,
+ * 4.5:1 for accent-text and 3:1 for the focus ring. Change one and re-measure on the Theme/Contrast
+ * story.
  */
 
 :root {
@@ -31,13 +36,20 @@
 	--text: #f2ede7;
 	--muted: #a89db4;
 	--danger: #f16a6a;
-	--ink-mix: 100%; /* accent share of accent-ink; lowered on light so accent text darkens toward --text */
+	--success: #2fd1a8;
+	--ink-mix: 100%; /* accent share of accent-ink (icons, large text); lowered on light so it darkens toward --text */
+	--accent-text-mix: 60%; /* accent share of accent-text (body-size text): the rest is --text */
+	--focus-mix: 90%; /* accent share of the focus ring: 100% is under 3:1 for the moderation accent */
+	--accent-solid-base: var(
+		--text
+	); /* what an accent-solid fill mixes toward: the light end, under dark --on-accent ink */
 	--nav-tint: 26%; /* accent share in the navbar glass */
 	--pill-mix: 14%; /* app-pill chip */
 	--pill-base: transparent;
 }
 
 [data-theme='black'] {
+	--focus-mix: 100%; /* every accent clears 3:1 on black as is */
 	--bg: #000000;
 	--surface: #0f0c13;
 	--surface-2: #1a1620;
@@ -52,7 +64,11 @@
 	--text: #241e2b;
 	--muted: #6b6176;
 	--danger: #c73a3f;
-	--ink-mix: 55%;
+	--success: #176a55;
+	--ink-mix: 33%;
+	--accent-text-mix: 33%;
+	--focus-mix: 45%;
+	--accent-solid-base: var(--surface);
 	--nav-tint: 55%;
 	--pill-mix: 16%;
 	--pill-base: rgba(255, 255, 255, 0.85);

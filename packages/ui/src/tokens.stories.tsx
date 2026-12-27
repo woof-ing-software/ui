@@ -29,6 +29,7 @@ function TokenBoard() {
 					<Swatch label="muted" varName="--muted" />
 					<Swatch label="accent" varName="--accent" />
 					<Swatch label="danger" varName="--danger" />
+					<Swatch label="success" varName="--success" />
 				</div>
 			</section>
 			<section>
@@ -45,13 +46,24 @@ function TokenBoard() {
 				</h2>
 				<div className="flex flex-col gap-2">
 					{APPS.map((app) => (
-						<p key={app} className="text-accent-ink text-sm font-bold" data-accent={app}>
-							{app} — accent-ink stays readable on every theme
+						<p key={app} className="text-accent-ink text-xl font-extrabold" data-accent={app}>
+							{app} — accent-ink, for icons and large text (3:1)
 						</p>
 					))}
 				</div>
 			</section>
 			<section>
+				<h2 className="text-muted mb-3 text-[11px] font-extrabold tracking-widest uppercase">
+					Accent text and focus ring (use-site computed)
+				</h2>
+				<div className="mb-8 flex flex-col gap-2">
+					{APPS.map((app) => (
+						<p key={app} className="text-accent-text text-sm" data-accent={app}>
+							<span className="outline-focus mr-3 inline-block rounded-full px-2 outline-2">ring</span>
+							{app} — accent-text holds 4.5:1 for body-size text, outline-focus 3:1
+						</p>
+					))}
+				</div>
 				<h2 className="text-muted mb-3 text-[11px] font-extrabold tracking-widest uppercase">Utilities</h2>
 				<p className="text-muted max-w-lg text-[13px]">
 					Semantic utilities only: {BASE_TOKENS.map((token) => `bg-${token}`).join(', ')} … never raw palette values.

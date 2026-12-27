@@ -9,7 +9,7 @@ import { cva } from './cva.js';
 export const focusRingFallback = '[&:focus-visible:not([data-focused])]:outline-2';
 
 export const focusRing = cva({
-	base: ['outline-accent outline-offset-2 forced-colors:outline-[Highlight]', focusRingFallback],
+	base: ['outline-focus outline-offset-2 forced-colors:outline-[Highlight]', focusRingFallback],
 	variants: {
 		isFocusVisible: {
 			false: 'outline-0',

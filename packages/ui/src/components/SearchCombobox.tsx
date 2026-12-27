@@ -22,8 +22,6 @@ import { Popover } from './Popover.js';
 
 const SEE_ALL_KEY = 'search-combobox-see-all';
 
-// a step darker than accent-ink, which is under 4.5:1 at this size on the light theme
-const ACCENT_TEXT = '[color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]';
 const ROW =
 	'border-line cursor-pointer border-t no-underline outline-0 transition-colors hover:bg-text/5 focus:bg-accent/15';
 
@@ -95,7 +93,7 @@ function SearchInput(props: SearchInputProps) {
 				className={cx(
 					'bg-text/7 border-line text-text placeholder:text-muted h-8.5 w-full rounded-full border pr-8.5 pl-8.25 font-sans text-[13px] outline-0 transition-colors',
 					'focus:bg-surface focus:[border-color:color-mix(in_srgb,var(--accent)_45%,var(--line))]',
-					'outline-accent focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 -outline-offset-1',
+					'outline-focus focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2 -outline-offset-1',
 				)}
 				enterKeyHint="search"
 				onFocus={() => props.onFocus?.()}
@@ -244,7 +242,7 @@ export function SearchCombobox<TItem extends { readonly id: Key }>(props: Search
 								<RACListBoxItem
 									className={cx(
 										ROW,
-										ACCENT_TEXT,
+										'text-accent-text',
 										'flex items-center justify-center gap-1.5 p-2.75 font-sans text-[12.5px] font-semibold',
 									)}
 									href={seeAllHref}

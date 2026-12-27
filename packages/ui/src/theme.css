@@ -25,18 +25,28 @@
 	--color-text: var(--text);
 	--color-muted: var(--muted);
 	--color-accent: var(--accent);
+	/* accent for icons and large text. Body-size text uses accent-text. */
 	--color-accent-ink: color-mix(in srgb, var(--accent) var(--ink-mix), var(--text));
+	/* accent for body-size text: 4.5:1 on bg, surface, the accent tints, the app pill and the navbar,
+	   resting and hovered */
+	--color-accent-text: color-mix(in srgb, var(--accent) var(--accent-text-mix), var(--text));
+	/* focus ring: 3:1 against every background a ring is drawn on */
+	--color-focus: color-mix(in srgb, var(--accent) var(--focus-mix), var(--text));
+	/* accent fill that carries --on-accent text at 4.5:1 for every app accent */
+	--color-accent-solid: color-mix(in srgb, var(--accent) 80%, var(--accent-solid-base));
 	--color-on-accent: var(--on-accent);
 	--color-danger: var(--danger);
-	/* semantic status colors used across auth/account surfaces (same hexes as the mocks) */
-	--color-success: #2fd1a8;
+	/* semantic status colors used across auth/account surfaces. success is themed (tokens.css) so it
+	   reads as text on light; warning is the mock's hex on every theme. */
+	--color-success: var(--success);
 	--color-warning: #ffae38;
 	--color-on-warning: #221a10;
 	/* navbar glass + app-pill chip (see meta/design/shared.css .nav / .app-pill) */
 	--color-nav: color-mix(in srgb, color-mix(in srgb, var(--accent) var(--nav-tint), var(--bg)) 84%, transparent);
 	--color-nav-line: color-mix(in srgb, var(--accent) 22%, var(--line));
 	--color-pill: color-mix(in srgb, var(--accent) var(--pill-mix), var(--pill-base));
-	--color-pill-ink: color-mix(in srgb, var(--accent) 65%, var(--text));
+	/* unused by the library; kept, as an alias of accent-text, for design exports that reference it */
+	--color-pill-ink: color-mix(in srgb, var(--accent) var(--accent-text-mix), var(--text));
 }
 
 /* App-accent scrollbars. Colors are computed at the use site so scoped --accent overrides

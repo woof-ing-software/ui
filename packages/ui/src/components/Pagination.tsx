@@ -13,9 +13,8 @@ const controlStyles = cva({
 			// previous, next and load-more
 			step: 'border-line text-text disabled:text-muted px-4.5 hover:[border-color:color-mix(in_srgb,var(--accent)_40%,var(--line))] disabled:opacity-50',
 			page: 'text-muted hover:text-text min-w-9 border-transparent px-2 tabular-nums hover:[border-color:color-mix(in_srgb,var(--accent)_40%,var(--line))]',
-			// ink is a step darker than accent-ink, which is under 4.5:1 on the tint in the light theme
 			current:
-				'bg-accent/14 min-w-9 px-2 tabular-nums forced-colors:border-[Highlight] [border-color:color-mix(in_srgb,var(--accent)_55%,var(--line))] [color:color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.75),var(--text))]',
+				'bg-accent/14 min-w-9 px-2 tabular-nums forced-colors:border-[Highlight] [border-color:color-mix(in_srgb,var(--accent)_55%,var(--line))] text-accent-text',
 		},
 	},
 });
@@ -237,7 +236,7 @@ export function LoadMore(props: LoadMoreProps) {
 			{/* always mounted: a live region added together with its first text is not announced */}
 			<p
 				aria-live="polite"
-				className="text-muted focus-visible:outline-accent rounded-xs text-xs outline-0 outline-offset-4 empty:hidden focus-visible:outline-2"
+				className="text-muted focus-visible:outline-focus rounded-xs text-xs outline-0 outline-offset-4 empty:hidden focus-visible:outline-2"
 				ref={summaryRef}
 				tabIndex={-1}
 			>

@@ -153,7 +153,7 @@ export function ChallengeCard(props: ChallengeCardProps) {
 			) : null}
 			<p className="mt-3.5 text-center">
 				<RACButton
-					className="text-muted decoration-muted/40 outline-accent cursor-pointer rounded-xs border-0 bg-transparent p-0 text-[12.5px] underline underline-offset-3 outline-0 outline-offset-2 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2"
+					className="text-muted decoration-muted/40 outline-focus cursor-pointer rounded-xs border-0 bg-transparent p-0 text-[12.5px] underline underline-offset-3 outline-0 outline-offset-2 focus-visible:outline-2 [&:focus-visible:not([data-focused])]:outline-2"
 					onPress={() => props.onRecoveryCode()}
 				>
 					Use a recovery code instead

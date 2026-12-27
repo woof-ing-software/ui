@@ -1,6 +1,6 @@
 {
 	"name": "@woof-ing-software/ui",
-	"version": "0.1.0",
+	"version": "0.2.0",
 	"description": "woof.ing design system — tokens, themes, and accessible components on react-aria-components",
 	"license": "MIT",
 	"repository": {

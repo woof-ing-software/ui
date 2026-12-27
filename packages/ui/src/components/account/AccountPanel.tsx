@@ -78,7 +78,7 @@ const NAV_SECTIONS: readonly NavSection[] = [
 				label: 'Identity',
 				icon: <IdCardIcon className="size-[17px]" />,
 				badge: (
-					<span className="text-accent-ink bg-accent/22 ml-auto rounded-full px-1.75 py-0.5 text-[9px] font-extrabold tracking-wide uppercase">
+					<span className="text-accent-text bg-accent/22 ml-auto rounded-full px-1.75 py-0.5 text-[9px] font-extrabold tracking-wide uppercase">
 						New
 					</span>
 				),
@@ -152,7 +152,7 @@ function Highlighted({ indexes, text }: { readonly indexes: readonly number[]; r
 		<>
 			{text.split('').map((char, index) =>
 				set.has(index) ? (
-					<b className="text-accent-ink font-bold" key={index}>
+					<b className="text-accent-text font-bold" key={index}>
 						{char}
 					</b>
 				) : (
@@ -342,9 +342,9 @@ export function AccountPanel(props: AccountPanelProps) {
 				className={cx(
 					'flex w-full cursor-pointer items-center gap-2.5 rounded-[10px] border-0 px-2.75 py-2 text-left text-[13.5px] transition-colors max-md:py-2.5',
 					isActive
-						? 'bg-accent/16 text-accent-ink font-semibold'
+						? 'bg-accent/16 text-accent-text font-semibold'
 						: isStaffSection
-							? 'bg-transparent font-semibold text-[#a99ce6] hover:[background:color-mix(in_srgb,var(--accent-moderation)_18%,transparent)]'
+							? 'text-accent-text bg-transparent font-semibold [--accent:var(--accent-moderation)] hover:bg-accent/18'
 							: 'text-muted hover:text-text bg-transparent font-semibold hover:bg-text/5',
 				)}
 				key={item.page}
@@ -468,7 +468,9 @@ export function AccountPanel(props: AccountPanelProps) {
 
 					{data.user.isStaff ? (
 						<div className="mt-2.5 rounded-xl border border-dashed p-1.75 [border-color:color-mix(in_srgb,var(--accent-moderation)_60%,transparent)] [background:color-mix(in_srgb,var(--accent-moderation)_11%,transparent)]">
-							<div className="mx-1.5 mb-0.75 text-[9.5px] font-extrabold tracking-wider text-[#a99ce6]">STAFF ONLY</div>
+							<div className="text-accent-text mx-1.5 mb-0.75 text-[9.5px] font-extrabold tracking-wider [--accent:var(--accent-moderation)]">
+								STAFF ONLY
+							</div>
 							{navLink(
 								{ page: 'experiments', label: 'Experiments', icon: <FlaskIcon className="size-[17px]" /> },
 								true,
@@ -594,7 +596,7 @@ function PanelFlows(props: {
 			);
 			const renameSubject = (
 				<>
-					Becoming <b className="text-accent-ink font-bold">@{flow.name}</b>
+					Becoming <b className="text-accent-text font-bold">@{flow.name}</b>
 				</>
 			);
 			return (
@@ -636,7 +638,7 @@ function PanelFlows(props: {
 			);
 			const revertSubject = (
 				<>
-					Becoming <b className="text-accent-ink font-bold">@{previous.name}</b>
+					Becoming <b className="text-accent-text font-bold">@{previous.name}</b>
 				</>
 			);
 			return (
@@ -944,7 +946,7 @@ function PanelFlows(props: {
 							It’s you
 						</span>
 						<span className="bg-line h-0.5 w-5.5" />
-						<span className="text-accent-ink">Confirm new email</span>
+						<span className="text-accent-text">Confirm new email</span>
 					</div>
 					<DialogIcon>
 						<MailIcon />

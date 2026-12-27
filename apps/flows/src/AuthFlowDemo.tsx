@@ -39,7 +39,7 @@ const AGREEMENTS: readonly AgreementDoc[] = [
 		label: (
 			<>
 				I’ve read and accept the{' '}
-				<a className="text-accent-ink font-semibold underline underline-offset-3" href="#tos">
+				<a className="text-accent-text font-semibold underline underline-offset-3" href="#tos">
 					Terms of Service
 				</a>
 				.
@@ -51,7 +51,7 @@ const AGREEMENTS: readonly AgreementDoc[] = [
 		label: (
 			<>
 				I’ve read and accept the{' '}
-				<a className="text-accent-ink font-semibold underline underline-offset-3" href="#privacy">
+				<a className="text-accent-text font-semibold underline underline-offset-3" href="#privacy">
 					Privacy Policy
 				</a>
 				.
@@ -64,7 +64,7 @@ const AGREEMENTS: readonly AgreementDoc[] = [
 		label: (
 			<>
 				I acknowledge the{' '}
-				<a className="text-accent-ink font-semibold underline underline-offset-3" href="#content">
+				<a className="text-accent-text font-semibold underline underline-offset-3" href="#content">
 					Content Policy update
 				</a>{' '}
 				<span className="text-muted">(August 2026)</span>.

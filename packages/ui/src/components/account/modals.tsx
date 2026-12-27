@@ -74,7 +74,7 @@ export function StepUpDialog(props: StepUpDialogProps) {
 			<p className="mt-3.5 mb-0 text-center text-[11.5px]">
 				<span className="text-muted">Locked out? </span>
 				<button
-					className="text-accent-ink cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
+					className="text-accent-text cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
 					onClick={() => props.onVerify(active ?? options[0] ?? 'email', 'recovery')}
 					type="button"
 				>
@@ -116,7 +116,7 @@ export function StepUpDialog(props: StepUpDialogProps) {
 					<span className="flex items-center gap-1.75">
 						<b className="text-[13px] font-semibold">{STEP_UP_LABELS[option]}</b>
 						{isPasskey ? (
-							<span className="text-accent-ink bg-accent/16 rounded-full px-1.75 py-0.5 text-[8.5px] font-extrabold tracking-wider">
+							<span className="text-accent-text bg-accent/16 rounded-full px-1.75 py-0.5 text-[8.5px] font-extrabold tracking-wider">
 								FASTEST
 							</span>
 						) : null}
@@ -520,7 +520,7 @@ export function SuspensionReasonDialog(props: {
 			<p className="text-muted m-0 mb-3.5 text-[11.5px] leading-normal">
 				Only you can see it while it’s hidden. This doesn’t affect your{' '}
 				<button
-					className="text-accent-ink cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
+					className="text-accent-text cursor-pointer border-0 bg-transparent p-0 text-[11.5px] font-semibold"
 					onClick={() => props.onStanding?.()}
 					type="button"
 				>
@@ -755,7 +755,7 @@ export function TotpRequiredDialog(props: { readonly isOpen: boolean; onClose():
 				can still add or rename passkeys, or replace the authenticator app.
 			</p>
 			<div className="border-line bg-bg mt-3 flex items-center gap-2.5 rounded-xl border px-3.25 py-2.5">
-				<ShieldIcon className="size-[15px] shrink-0 text-[#a99ce6]" />
+				<ShieldIcon className="text-accent-text size-[15px] shrink-0 [--accent:var(--accent-moderation)]" />
 				<span className="text-muted text-xs">
 					Required because: <b className="text-text font-semibold">{requiredBy}</b>
 				</span>
@@ -812,7 +812,7 @@ export function UnsavedBar(props: {
 				Reset
 			</button>
 			<button
-				className="bg-success cursor-pointer rounded-full border-0 px-5 py-2.25 text-[13px] font-bold text-[#12241e] transition-[filter] hover:brightness-105"
+				className="bg-success cursor-pointer rounded-full border-0 px-5 py-2.25 text-[13px] font-bold text-bg transition-[filter] hover:brightness-105"
 				onClick={() => props.onSave()}
 				type="button"
 			>

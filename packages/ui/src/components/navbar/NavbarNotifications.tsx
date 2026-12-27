@@ -20,8 +20,8 @@ export function NavbarNotifications(props: NavbarNotificationsProps) {
 		<DialogTrigger>
 			<IconButton
 				aria-label={unreadCount > 0 ? `Notifications (${unreadCount} unread)` : 'Notifications'}
-				// the filled bell needs 3:1 against the nav tint, which accent-ink misses for the moderation accent
-				className={`[&_svg]:size-[21px] ${unreadCount > 0 ? 'text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))] hover:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]' : ''}`}
+				// accent-text, not accent-ink: on the nav tint accent-ink is under 3:1 for the moderation accent
+				className={`[&_svg]:size-[21px] ${unreadCount > 0 ? 'text-accent-text hover:text-accent-text' : ''}`}
 			>
 				<BellIcon isFilled={unreadCount > 0} />
 				{/* dot only — the count lives in the aria-label and the popover (a number is illegible at this size) */}

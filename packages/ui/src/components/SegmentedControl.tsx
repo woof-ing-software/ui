@@ -7,11 +7,11 @@ import { focusRingFallback } from '../styles/focus-ring.js';
 const segmentStyles = cva({
 	base: [
 		'flex-1 cursor-pointer rounded-[7px] border-0 bg-transparent px-2.5 py-[7px] text-center font-sans text-[12.5px] font-semibold whitespace-nowrap transition-colors',
-		'text-muted hover:bg-accent/15 hover:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]',
+		'text-muted hover:bg-accent/15 hover:text-accent-text',
 		'selected:bg-surface-2 selected:text-text',
 		// hover highlight wins over the selected tint
-		'selected:hover:bg-accent/15 selected:hover:text-[color-mix(in_srgb,var(--accent)_calc(var(--ink-mix)*0.7),var(--text))]',
-		'outline-accent focus-visible:outline-2 -outline-offset-2 outline-0',
+		'selected:hover:bg-accent/15 selected:hover:text-accent-text',
+		'outline-focus focus-visible:outline-2 -outline-offset-2 outline-0',
 		focusRingFallback,
 		'disabled:cursor-default disabled:opacity-45',
 	],

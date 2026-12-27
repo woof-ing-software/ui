@@ -10,8 +10,8 @@ const linkStyles = cva({
 	base: 'cursor-pointer rounded-xs font-sans transition-colors disabled:cursor-default disabled:opacity-45',
 	variants: {
 		variant: {
-			accent: 'text-accent-ink font-semibold hover:underline',
-			default: 'text-text underline underline-offset-2 hover:text-accent-ink',
+			accent: 'text-accent-text font-semibold hover:underline',
+			default: 'text-text underline underline-offset-2 hover:text-accent-text',
 			muted: 'text-muted hover:text-text',
 		},
 	},
