@@ -67,6 +67,10 @@ import { DiffView, Modal } from '@woofing/ui';
 const HistoryDialog = lazy(() => import('./HistoryDialog.js'));
 ```
 
+## Browser support
+
+The last year of releases of Chrome, Edge, Firefox and Safari, including Chrome and Firefox on Android and Safari on iOS, counted from the day a version is published. The package's JavaScript is built for those browsers and carries no polyfills. An app that supports older ones has to transpile the package and add polyfills itself: bundlers do not read a dependency's `browserslist`, so the package has none.
+
 ## Versions and publishing
 
 The version lives in `packages/ui/package.json`. A pull request that changes what a consumer can see, the public API or the look, bumps it and adds a line to [`CHANGELOG.md`](CHANGELOG.md) under the new version's heading, in the same change:

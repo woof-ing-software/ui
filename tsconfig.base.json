@@ -1,6 +1,8 @@
 {
 	"compilerOptions": {
 		"target": "ES2025",
+		// The browser floor already has ES2026.Array, ES2026.JSON and ES2026.TypedArrays, but the TypeScript 6
+		// that writes the declarations (.pnpmfile.cjs) does not know them.
 		"lib": ["ES2025", "DOM", "DOM.Iterable"],
 		"module": "ESNext",
 		"moduleResolution": "bundler",

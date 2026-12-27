@@ -7,20 +7,32 @@
 		"lint": "oxlint --type-aware",
 		"fmt": "oxfmt",
 		"fmt:check": "oxfmt --check",
-		"typecheck": "turbo run typecheck",
+		"typecheck": "node scripts/check-browser-floor.ts tsconfig.base.json && turbo run typecheck",
 		"storybook": "pnpm --filter @woof-ing-software/ui storybook",
 		"storybook:build": "pnpm --filter @woof-ing-software/ui storybook:build",
 		"gallery": "pnpm --filter gallery dev",
 		"flows": "pnpm --filter flows dev"
 	},
 	"devDependencies": {
+		"browserslist": "^4.30.0",
+		"browserslist-to-esbuild": "^2.1.1",
 		"eslint-config-neon": "^0.5.4",
 		"oxfmt": "^0.61.0",
 		"oxlint": "^1.76.0",
 		"oxlint-tsgolint": "^7.1.2000",
 		"turbo": "^2.10.8",
-		"typescript": "^7.1.2"
+		"typescript": "^7.1.2",
+		"web-features": "^3.51.0"
 	},
+	"browserslist": [
+		"chrome > 0 and last 1 year",
+		"and_chr > 0 and last 1 year",
+		"edge > 0 and last 1 year",
+		"firefox > 0 and last 1 year",
+		"and_ff > 0 and last 1 year",
+		"safari > 0 and last 1 year",
+		"ios_saf > 0 and last 1 year"
+	],
 	"engines": {
 		"node": ">=26"
 	},
