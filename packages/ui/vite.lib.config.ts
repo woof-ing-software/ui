@@ -1,6 +1,7 @@
 import { createRequire } from 'node:module';
 import { dirname } from 'node:path';
 
+import browserslistToEsbuild from 'browserslist-to-esbuild';
 import { defineConfig } from 'vite';
 import dts from 'vite-plugin-dts';
 
@@ -28,6 +29,8 @@ export default defineConfig({
 		}),
 	],
 	build: {
+		// the browser floor: `browserslist` in the root package.json
+		target: browserslistToEsbuild(undefined, { path: import.meta.dirname }),
 		lib: {
 			entry: 'src/index.ts',
 			formats: ['es'],

@@ -1,6 +1,6 @@
 {
 	"$schema": "https://turborepo.com/schema.json",
-	"globalDependencies": [".pnpmfile.cjs"],
+	"globalDependencies": [".pnpmfile.cjs", "package.json", "tsconfig.base.json"],
 	"tasks": {
 		"build": {
 			"dependsOn": ["^build"],

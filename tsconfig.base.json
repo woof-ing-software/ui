@@ -1,7 +1,11 @@
 {
 	"compilerOptions": {
 		"target": "ES2025",
-		"lib": ["ES2025", "DOM", "DOM.Iterable"],
+		// ESNext.Array and ESNext.TypedArrays are the ES2026 parts, by the names that the TypeScript 6 writing the
+		// declarations (.pnpmfile.cjs) knows. The floor has ES2026.JSON too, but 6 does not. Not in the floor yet:
+		// ES2026.Collection (Chrome 145), ES2026.Iterator (Chrome 146, Safari 26.4), ES2026.Math (Chrome 147),
+		// ES2026.Error (Safari is incomplete).
+		"lib": ["ES2025", "ESNext.Array", "ESNext.TypedArrays", "DOM", "DOM.Iterable"],
 		"module": "ESNext",
 		"moduleResolution": "bundler",
 		"jsx": "react-jsx",
