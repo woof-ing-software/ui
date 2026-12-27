@@ -1,4 +1,5 @@
-// Fails when a tsconfig's `lib` declares a built-in that a browser in `browserslist` (package.json) lacks.
+// Fails when a tsconfig's `lib` declares an ECMAScript built-in that a browser in `browserslist`
+// (package.json) lacks. The DOM parts of `lib` have no versions and are not checked.
 // Usage: node scripts/check-browser-floor.ts <tsconfig>
 import { execFileSync } from 'node:child_process';
 import process from 'node:process';
@@ -6,7 +7,8 @@ import process from 'node:process';
 import browserslist from 'browserslist';
 import { features } from 'web-features';
 
-// The web-features ids each part of `lib` brings. A newer part has to be added here before use.
+// The web-features ids each part of `lib` brings. A newer part has to be added here before use; every
+// browser of the floor has ES2024 and older.
 const PARTS: Record<string, string[]> = {
 	es2025: ['float16array', 'intl-duration-format', 'iterator-methods', 'promise-try', 'regexp-escape', 'set-methods'],
 	'es2026.array': ['array-fromasync'],
@@ -43,15 +45,15 @@ function lacking(part: string) {
 		if (feature?.kind !== 'feature') throw new Error(`web-features has no feature "${id}"`);
 		return floor
 			.filter(({ id: browser, version }) => !(Number.parseFloat(feature.status.support[browser] ?? '') <= version))
-			.map(({ id: browser }) => `${browser} ${feature.status.support[browser] ?? '(no release yet)'}`);
+			.map(({ id: browser }) => `${browser} ${feature.status.support[browser] ?? '(no full support yet)'}`);
 	});
 }
 
 const tsconfig = process.argv[2]!;
-const config = JSON.parse(execFileSync('tsc', ['--showConfig', '-p', tsconfig], { encoding: 'utf8' }));
+const config = JSON.parse(execFileSync('pnpm', ['exec', 'tsc', '--showConfig', '-p', tsconfig], { encoding: 'utf8' }));
 const lib = (config.compilerOptions.lib as string[])
 	.map((part) => part.toLowerCase())
-	.filter((part) => !part.startsWith('dom'));
+	.filter((part) => !/^(?:dom|es(?:5|6|201\d|202[0-4])(?:\.|$))/.test(part));
 
 console.log(`Browser floor: ${floor.map(({ id, version }) => `${id} ${version}`).join(', ')}`);
 

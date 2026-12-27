@@ -5,6 +5,6 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
 	// the browser floor: `browserslist` in the root package.json
-	build: { target: browserslistToEsbuild() },
+	build: { target: browserslistToEsbuild(undefined, { path: import.meta.dirname }) },
 	plugins: [react(), tailwindcss()],
 });

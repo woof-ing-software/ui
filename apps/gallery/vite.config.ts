@@ -7,6 +7,6 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // Builds one self-contained dist/index.html for the Claude Design project.
 export default defineConfig({
 	// the browser floor: `browserslist` in the root package.json
-	build: { target: browserslistToEsbuild() },
+	build: { target: browserslistToEsbuild(undefined, { path: import.meta.dirname }) },
 	plugins: [react(), tailwindcss(), viteSingleFile()],
 });

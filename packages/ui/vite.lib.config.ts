@@ -30,7 +30,7 @@ export default defineConfig({
 	],
 	build: {
 		// the browser floor: `browserslist` in the root package.json
-		target: browserslistToEsbuild(),
+		target: browserslistToEsbuild(undefined, { path: import.meta.dirname }),
 		lib: {
 			entry: 'src/index.ts',
 			formats: ['es'],
