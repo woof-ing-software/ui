@@ -20,6 +20,9 @@ for (const from of [fromPlugin, fromGenerator]) {
 	}
 }
 
+// The browser floor: `browserslist` in the root package.json.
+const browserFloor = browserslistToEsbuild(undefined, { path: import.meta.dirname });
+
 export default defineConfig({
 	plugins: [
 		dts({
@@ -29,8 +32,10 @@ export default defineConfig({
 		}),
 	],
 	build: {
-		// the browser floor: `browserslist` in the root package.json
-		target: browserslistToEsbuild(undefined, { path: import.meta.dirname }),
+		// `es2025` lowers `using`, a syntax error in Safari before 27.3 that Vite otherwise ships. It still
+		// throws there, for want of `Symbol.dispose`, but no longer takes the whole file down.
+		target: ['es2025', ...browserFloor],
+		cssTarget: browserFloor,
 		lib: {
 			entry: 'src/index.ts',
 			formats: ['es'],
