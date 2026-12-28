@@ -20,6 +20,9 @@ for (const from of [fromPlugin, fromGenerator]) {
 	}
 }
 
+// The browser floor: `browserslist` in the root package.json.
+const browserFloor = browserslistToEsbuild(undefined, { path: import.meta.dirname });
+
 export default defineConfig({
 	plugins: [
 		dts({
@@ -29,8 +32,9 @@ export default defineConfig({
 		}),
 	],
 	build: {
-		// the browser floor: `browserslist` in the root package.json
-		target: browserslistToEsbuild(undefined, { path: import.meta.dirname }),
+		// `es2025` lowers `using`, which Vite otherwise leaves as it is although Safari has it only from 27.3
+		target: ['es2025', ...browserFloor],
+		cssTarget: browserFloor,
 		lib: {
 			entry: 'src/index.ts',
 			formats: ['es'],

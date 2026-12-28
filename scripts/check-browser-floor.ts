@@ -1,7 +1,9 @@
 // Fails when a tsconfig's `lib` declares an ECMAScript built-in that a browser in `browserslist`
-// (package.json) lacks. The DOM parts of `lib` have no versions and are not checked.
+// (package.json) lacks. The DOM parts of `lib` have no versions and are not checked, and neither
+// is what a dependency's types add: @types/node declares DisposableStack, which Safari has from 27.3.
 // Usage: node scripts/check-browser-floor.ts <tsconfig>
 import { execFileSync } from 'node:child_process';
+import { join } from 'node:path';
 import process from 'node:process';
 
 import browserslist from 'browserslist';
@@ -50,7 +52,11 @@ function lacking(part: string) {
 }
 
 const tsconfig = process.argv[2]!;
-const config = JSON.parse(execFileSync('pnpm', ['exec', 'tsc', '--showConfig', '-p', tsconfig], { encoding: 'utf8' }));
+const config = JSON.parse(
+	execFileSync(join(import.meta.dirname, '../node_modules/.bin/tsc'), ['--showConfig', '-p', tsconfig], {
+		encoding: 'utf8',
+	}),
+);
 const lib = (config.compilerOptions.lib as string[])
 	.map((part) => part.toLowerCase())
 	.filter((part) => !/^(?:dom|es(?:5|6|201\d|202[0-4])(?:\.|$))/.test(part));
