@@ -8,7 +8,8 @@ const browserFloor = browserslistToEsbuild(undefined, { path: import.meta.dirnam
 
 export default defineConfig({
 	build: {
-		// `es2025` lowers `using`, which Vite otherwise leaves as it is although Safari has it only from 27.3
+		// `es2025` lowers `using`, a syntax error in Safari before 27.3 that Vite otherwise ships. It still
+		// throws there, for want of `Symbol.dispose`, but no longer takes the whole file down.
 		target: ['es2025', ...browserFloor],
 		cssTarget: browserFloor,
 	},

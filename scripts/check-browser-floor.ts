@@ -1,6 +1,6 @@
 // Fails when a tsconfig's `lib` declares an ECMAScript built-in that a browser in `browserslist`
 // (package.json) lacks. The DOM parts of `lib` have no versions and are not checked, and neither
-// is what a dependency's types add: @types/node declares DisposableStack, which Safari has from 27.3.
+// is what a dependency's types add: @types/node declares `Symbol.dispose`, which Safari has from 27.3.
 // Usage: node scripts/check-browser-floor.ts <tsconfig>
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
