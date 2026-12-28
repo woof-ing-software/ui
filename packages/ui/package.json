@@ -61,5 +61,8 @@
 		"react-aria-components": "~1.23.0",
 		"react-dom": "^19.0.0",
 		"tailwindcss": "^4.0.0"
+	},
+	"volta": {
+		"extends": "../../package.json"
 	}
 }
